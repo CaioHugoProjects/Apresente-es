@@ -1,1235 +1,2042 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apresentação Executiva & Técnica - Sistema Clínica Monad</title>
-    <style>
-        :root {
-            --bg-void: #060911;
-            --bg-deep: #0b1120;
-            --surface: #11192e;
-            --surface-elevated: #17223d;
-            --imperial-dark: #102554;
-            --imperial: #1d4ed8;
-            --imperial-bright: #3b82f6;
-            --imperial-glow: rgba(29, 78, 216, 0.35);
-            --gold-dark: #9a7424;
-            --gold: #d4af37;
-            --gold-light: #f5d77f;
-            --gold-glow: rgba(212, 175, 55, 0.25);
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --border-subtle: rgba(148, 163, 184, 0.14);
-            --border-gold: rgba(212, 175, 55, 0.35);
-            --border-imperial: rgba(59, 130, 246, 0.4);
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-            background-color: var(--bg-void);
-            color: var(--text-main);
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
-            user-select: none;
-        }
-
-        /* Fundo Tecnológico Sutil */
-        .bg-grid {
-            position: fixed;
-            inset: 0;
-            background-image: 
-                radial-gradient(circle at 15% 20%, rgba(29, 78, 216, 0.16) 0%, transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.10) 0%, transparent 45%),
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* Barra Superior */
-        .topbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 62px;
-            padding: 0 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(6, 9, 17, 0.82);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-subtle);
-            z-index: 100;
-        }
-
-        .brand-mini {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-mini img {
-            height: 36px;
-            width: auto;
-            object-fit: contain;
-            background: rgba(255, 255, 255, 0.94);
-            padding: 3px 6px;
-            border-radius: 6px;
-            border: 1px solid var(--gold);
-        }
-
-        .brand-mini span {
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #fff, var(--gold-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .topbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .pill-btn {
-            background: var(--surface);
-            color: var(--text-main);
-            border: 1px solid var(--border-subtle);
-            padding: 7px 14px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .pill-btn:hover {
-            border-color: var(--gold);
-            color: var(--gold-light);
-            background: var(--surface-elevated);
-        }
-
-        /* Barra de Progresso */
-        .progress-track {
-            position: fixed;
-            top: 62px;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: rgba(255, 255, 255, 0.06);
-            z-index: 101;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 11.1%;
-            background: linear-gradient(90deg, var(--imperial-bright), var(--gold));
-            box-shadow: 0 0 12px var(--gold-glow);
-            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        /* Container dos Slides */
-        .deck {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            padding: 82px 48px 78px 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1;
-        }
-
-        .slide {
-            position: absolute;
-            width: calc(100% - 96px);
-            max-width: 1240px;
-            height: calc(100% - 160px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(22px) scale(0.985);
-            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
-            overflow-y: auto;
-            padding: 10px;
-        }
-
-        .slide.active {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
-        }
-
-        /* Tipografia e Badges */
-        .kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: var(--gold-light);
-            background: rgba(212, 175, 55, 0.1);
-            border: 1px solid var(--border-gold);
-            margin-bottom: 14px;
-            width: fit-content;
-        }
-
-        .slide-title {
-            font-size: clamp(26px, 3.2vw, 40px);
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 10px;
-            color: #ffffff;
-        }
-
-        .slide-title .gold {
-            background: linear-gradient(135deg, var(--gold-light), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .slide-title .imperial {
-            color: var(--imperial-bright);
-        }
-
-        .slide-subtitle {
-            font-size: 16px;
-            color: var(--text-muted);
-            max-width: 780px;
-            line-height: 1.5;
-            margin-bottom: 24px;
-        }
-
-        /* Slide 1: Capa */
-        .hero-layout {
-            display: grid;
-            grid-template-columns: 1.25fr 0.85fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .hero-logo-card {
-            background: linear-gradient(145deg, var(--surface-elevated), var(--bg-deep));
-            border: 1px solid var(--border-gold);
-            border-radius: 20px;
-            padding: 36px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px var(--imperial-glow);
-            position: relative;
-        }
-
-        .hero-logo-card::before {
-            content: "";
-            position: absolute;
-            inset: -1px;
-            border-radius: 20px;
-            padding: 1px;
-            background: linear-gradient(135deg, var(--gold), transparent 50%, var(--imperial-bright));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-        }
-
-        .hero-logo-wrapper {
-            background: #ffffff;
-            padding: 18px 26px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-            border: 2px solid var(--gold);
-            margin-bottom: 20px;
-        }
-
-        .hero-logo-wrapper img {
-            max-width: 230px;
-            height: auto;
-            display: block;
-        }
-
-        .cta-primary {
-            background: linear-gradient(135deg, var(--imperial), var(--imperial-dark));
-            color: #ffffff;
-            border: 1px solid var(--gold);
-            padding: 13px 26px;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 8px 25px var(--imperial-glow);
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .cta-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.28);
-        }
-
-        /* Grids e Cards */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-
-        .tech-card {
-            background: var(--surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 20px;
-            transition: all 0.25s ease;
-        }
-
-        .tech-card:hover {
-            border-color: var(--border-imperial);
-            background: var(--surface-elevated);
-            transform: translateY(-3px);
-        }
-
-        .tech-card.gold-accent {
-            border-top: 3px solid var(--gold);
-        }
-
-        .tech-card.imperial-accent {
-            border-top: 3px solid var(--imperial-bright);
-        }
-
-        .tech-card h3 {
-            font-size: 16px;
-            margin-bottom: 8px;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .tech-card p {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        /* Interação Slide 2: Tabs Antes vs Depois */
-        .tab-switcher {
-            display: inline-flex;
-            background: var(--surface);
-            padding: 5px;
-            border-radius: 10px;
-            border: 1px solid var(--border-subtle);
-            margin-bottom: 20px;
-            gap: 6px;
-        }
-
-        .tab-option {
-            padding: 9px 18px;
-            border-radius: 7px;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .tab-option.active {
-            background: linear-gradient(135deg, var(--imperial), var(--imperial-dark));
-            color: #fff;
-            border: 1px solid var(--gold);
-        }
-
-        /* Interação Slide 3: Diagrama de Arquitetura */
-        .arch-nodes {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .arch-node {
-            background: var(--surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 18px 14px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.25s;
-            position: relative;
-        }
-
-        .arch-node:hover, .arch-node.selected {
-            border-color: var(--gold);
-            background: var(--surface-elevated);
-            box-shadow: 0 0 24px var(--gold-glow);
-        }
-
-        .arch-node .icon {
-            font-size: 28px;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .arch-node .node-title {
-            font-weight: 700;
-            font-size: 14px;
-            color: #fff;
-        }
-
-        .arch-node .node-tag {
-            font-size: 11px;
-            color: var(--gold-light);
-            margin-top: 4px;
-            display: block;
-        }
-
-        .arch-inspector {
-            background: var(--bg-deep);
-            border: 1px solid var(--border-imperial);
-            border-left: 4px solid var(--gold);
-            border-radius: 10px;
-            padding: 20px 24px;
-            font-family: 'Consolas', 'Courier New', monospace;
-        }
-
-        /* Interação Slide 4: Explorador ASO & e-Social */
-        .aso-explorer {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 20px;
-        }
-
-        .aso-menu-btn {
-            width: 100%;
-            text-align: left;
-            background: var(--surface);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-main);
-            padding: 14px 16px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.2s;
-        }
-
-        .aso-menu-btn:hover, .aso-menu-btn.active {
-            background: linear-gradient(90deg, var(--imperial-dark), var(--surface-elevated));
-            border-color: var(--gold);
-            color: var(--gold-light);
-        }
-
-        .aso-preview {
-            background: var(--surface);
-            border: 1px solid var(--border-gold);
-            border-radius: 12px;
-            padding: 22px;
-        }
-
-        /* Interação Slide 5: RBAC Perfis */
-        .role-pills {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-        }
-
-        .role-btn {
-            padding: 10px 18px;
-            border-radius: 8px;
-            border: 1px solid var(--border-subtle);
-            background: var(--surface);
-            color: var(--text-muted);
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .role-btn.active {
-            background: var(--gold);
-            color: #060911;
-            border-color: var(--gold-light);
-        }
-
-        /* Slide 6: Financeiro em Planejamento */
-        .plan-badge {
-            display: inline-block;
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-            background: rgba(245, 158, 11, 0.16);
-            color: var(--gold-light);
-            border: 1px solid var(--border-gold);
-            margin-bottom: 10px;
-        }
-
-        /* Slide 7: Métricas */
-        .metric-card {
-            background: linear-gradient(160deg, var(--surface-elevated), var(--surface));
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            padding: 22px;
-            text-align: center;
-        }
-
-        .metric-value {
-            font-size: 38px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff, var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 6px;
-        }
-
-        .metric-bar {
-            width: 100%;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 999px;
-            overflow: hidden;
-            margin-top: 12px;
-        }
-
-        .metric-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--imperial-bright), var(--gold));
-            transition: width 1s ease;
-        }
-
-        /* Slide 8: Proposta de Valor */
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-
-        .pricing-card {
-            background: linear-gradient(160deg, var(--surface-elevated), var(--bg-deep));
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            padding: 24px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .pricing-card:hover, .pricing-card.featured {
-            border-color: var(--gold);
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), 0 0 25px var(--gold-glow);
-        }
-
-        .pricing-badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 10px;
-            background: rgba(29, 78, 216, 0.25);
-            color: var(--imperial-bright);
-            border: 1px solid var(--border-imperial);
-        }
-
-        .pricing-card.featured .pricing-badge {
-            background: rgba(212, 175, 55, 0.18);
-            color: var(--gold-light);
-            border-color: var(--border-gold);
-        }
-
-        .price-tag {
-            font-size: 30px;
-            font-weight: 800;
-            color: #fff;
-            margin: 8px 0 4px 0;
-        }
-
-        .price-tag span {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-muted);
-        }
-
-        .value-list {
-            list-style: none;
-            margin-top: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .value-list li {
-            font-size: 13px;
-            color: #e2e8f0;
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            line-height: 1.4;
-        }
-
-        /* Barra Inferior de Navegação */
-        .bottombar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 62px;
-            padding: 0 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(6, 9, 17, 0.88);
-            backdrop-filter: blur(12px);
-            border-top: 1px solid var(--border-subtle);
-            z-index: 100;
-        }
-
-        .slide-dots {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 999px;
-            background: rgba(148, 163, 184, 0.3);
-            cursor: pointer;
-            transition: all 0.25s;
-            border: none;
-        }
-
-        .dot.active {
-            width: 28px;
-            background: linear-gradient(90deg, var(--imperial-bright), var(--gold));
-        }
-
-        .nav-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .nav-btn {
-            background: var(--surface);
-            color: #fff;
-            border: 1px solid var(--border-subtle);
-            padding: 8px 16px;
-            border-radius: 7px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .nav-btn:hover:not(:disabled) {
-            border-color: var(--gold);
-            background: var(--imperial-dark);
-        }
-
-        .nav-btn:disabled {
-            opacity: 0.35;
-            cursor: not-allowed;
-        }
-
-        /* Gaveta de Índice de Slides */
-        .drawer-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 200;
-            display: none;
-            justify-content: flex-end;
-        }
-
-        .drawer-panel {
-            width: 320px;
-            max-width: 85vw;
-            height: 100%;
-            background: var(--bg-deep);
-            border-left: 1px solid var(--border-gold);
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .drawer-item {
-            background: var(--surface);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-main);
-            padding: 12px 14px;
-            border-radius: 8px;
-            text-align: left;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-
-        .drawer-item:hover, .drawer-item.active {
-            border-color: var(--gold);
-            background: var(--imperial-dark);
-            color: var(--gold-light);
-        }
-
-        @media (max-width: 900px) {
-            .deck { padding: 74px 16px 72px 16px; }
-            .slide { width: calc(100% - 32px); height: calc(100% - 146px); justify-content: flex-start; padding-top: 10px; }
-            .hero-layout, .grid-2, .grid-3, .grid-4, .arch-nodes, .aso-explorer, .pricing-grid { grid-template-columns: 1fr; }
-            .brand-mini span { display: none; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avaliação II — Equipe 8 | Algoritmo de Thompson</title>
+  <style>
+    :root {
+      --bg-canvas: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+
+      --blue-primary: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --amber-primary: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+
+      --emerald-primary: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --rose-primary: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+
+      --indigo-primary: #4f46e5;
+      --indigo-soft: #eef2ff;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 50;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .team-pill {
+      background: var(--blue-primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .course-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-badge-count {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-body);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-medium);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .progress-bar-bg {
+      position: fixed;
+      top: 54px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--border-light);
+      z-index: 51;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-primary), var(--indigo-primary), var(--emerald-primary));
+      width: 14.28%;
+      transition: width 0.3s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--blue-primary);
+      border-color: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+      color: #ffffff;
+    }
+
+    .btn-tab {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-surface);
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-tab:hover {
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+    }
+
+    .btn-tab.active {
+      background: var(--blue-primary);
+      border-color: var(--blue-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-surface);
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--blue-primary);
+      border-color: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    .chip.ok {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+      color: var(--emerald-primary);
+    }
+
+    .chip.ok:hover, .chip.ok.active {
+      background: var(--emerald-primary);
+      color: #ffffff;
+    }
+
+    .chip.no {
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+      color: var(--rose-primary);
+    }
+
+    .chip.no:hover, .chip.no.active {
+      background: var(--rose-primary);
+      color: #ffffff;
+    }
+
+    /* Viewport & Slides */
+    .viewport {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 114px);
+      margin-top: 58px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 18px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Typography */
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-primary);
+    }
+
+    .title {
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      background: var(--indigo-soft);
+      color: var(--indigo-primary);
+      border: 1px solid #c7d2fe;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Hero Cover */
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-top: 6px solid var(--blue-primary);
+      border-radius: 20px;
+      padding: 44px 52px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-formula {
+      display: inline-block;
+      margin: 22px 0;
+      padding: 16px 32px;
+      background: var(--blue-soft);
+      border: 2px solid var(--blue-primary);
+      border-radius: 14px;
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .meta-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+
+    .meta-box small {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-box span {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* SVG Diagram Stage */
+    .diagram-stage {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    /* Builder Split Layout (Slide 5) */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .builder-info {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rule-callout {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber-primary);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #78350f;
+      line-height: 1.5;
+    }
+
+    /* Simulator Styles (Slide 7) */
+    .sim-top-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tape-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tape-cells {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tape-cell {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 2px solid var(--border-medium);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .tape-cell.done {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+    }
+
+    .tape-cell.head {
+      background: var(--amber-soft);
+      border-color: var(--amber-primary);
+      color: #b45309;
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+
+    .tape-cell.head::after {
+      content: "▲";
+      position: absolute;
+      bottom: -16px;
+      font-size: 0.7rem;
+      color: var(--amber-primary);
+    }
+
+    .sim-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+    }
+
+    .narration-box {
+      background: var(--blue-soft);
+      border: 1.5px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .narration-box.accepted {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .narration-box.rejected {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    .derivation-log {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      max-height: 98px;
+      overflow-y: auto;
+    }
+
+    /* SVG Active States & Edges in Simulator */
+    .sim-node circle.node-bg {
+      transition: fill 0.25s ease, stroke 0.25s ease, stroke-width 0.25s ease;
+    }
+    .sim-node.active circle.node-bg {
+      fill: #fef08a !important;
+      stroke: #d97706 !important;
+      stroke-width: 4px !important;
+    }
+    .sim-node.active text {
+      fill: #0f172a !important;
+      font-weight: 900 !important;
+    }
+    .sim-node.final-hit circle.node-bg {
+      fill: #a7f3d0 !important;
+      stroke: #059669 !important;
+      stroke-width: 4.5px !important;
+    }
+
+    .sim-edge {
+      transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
+    }
+    .sim-edge.dimmed {
+      opacity: 0.35;
+    }
+    .sim-edge.highlight {
+      stroke: #d97706 !important;
+      stroke-width: 4px !important;
+      opacity: 1 !important;
+    }
+    .sim-edge.highlight-sym {
+      stroke: #2563eb !important;
+      stroke-width: 4.5px !important;
+      opacity: 1 !important;
+    }
+
+    /* Tree Reveal */
+    .tree-group {
+      transition: opacity 0.3s ease;
+    }
+    .tree-group.faded {
+      opacity: 0.14;
+    }
+
+    /* Bottom Footer */
+    .bottom-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 50;
+    }
+
+    .dots-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 28px;
+      background: var(--blue-primary);
+    }
+
+    @media (max-width: 1024px) {
+      .grid-2, .grid-4, .builder-layout, .sim-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .slide {
+        padding: 14px 16px;
+        justify-content: flex-start;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="bg-grid"></div>
 
-    <!-- Barra Superior -->
-    <header class="topbar">
-        <div class="brand-mini">
-            <img src="logo monad.png" alt="Logo Clínica Monad">
-            <span>Clínica Monad • Engenharia de Sistema</span>
-        </div>
-        <div class="topbar-actions">
-            <span id="slide-counter" style="font-size: 12px; color: var(--gold-light); font-weight: 700; margin-right: 6px;">01 / 09</span>
-            <button class="pill-btn" onclick="toggleDrawer()" title="Índice de Slides (Tecla M)">☰ Índice</button>
-            <button class="pill-btn" onclick="toggleFullScreen()" title="Tela Cheia (Tecla F)">⛶ Tela Cheia</button>
-        </div>
-    </header>
-
-    <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <span class="team-pill">EQUIPE 8</span>
+      <span class="course-label">Linguagens Formais e Autômatos • Avaliação II</span>
     </div>
-
-    <!-- Deck de Slides -->
-    <main class="deck" id="deck">
-
-        <!-- SLIDE 1: CAPA -->
-        <section class="slide active" data-title="01. Visão Executiva">
-            <div class="hero-layout">
-                <div>
-                    <div class="kicker">⚡ Entrega Técnica & Operacional</div>
-                    <h1 class="slide-title">Sistema Integrado de <span class="gold">Gestão Ocupacional</span> & Fluxo Clínico</h1>
-                    <p class="slide-subtitle">
-                        Plataforma web desenvolvida sob medida para a <strong>Clínica Monad</strong>, conectando recepção, setores técnicos, controle administrativo, geração automatizada de ASO e futura gestão financeira.
-                    </p>
-                    <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
-                        <button class="cta-primary" onclick="nextSlide()">Iniciar Apresentação ➔</button>
-                        <span style="font-size: 12px; color: var(--text-muted);">Use as setas <strong>← →</strong> do teclado para navegar</span>
-                    </div>
-                </div>
-
-                <div class="hero-logo-card">
-                    <div class="hero-logo-wrapper">
-                        <img src="logo monad.png" alt="Clínica Monad">
-                    </div>
-                    <div style="font-size: 13px; font-weight: 700; color: var(--gold-light); letter-spacing: 1px; text-transform: uppercase;">Medicina e Segurança do Trabalho</div>
-                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Oriximiná • Pará • Arquitetura Cloud em Tempo Real</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SLIDE 2: DESAFIO VS SOLUÇÃO -->
-        <section class="slide" data-title="02. Transformação Operacional">
-            <div class="kicker">🔄 Evolução do Processo</div>
-            <h2 class="slide-title">Do Fluxo Fragmentado à <span class="imperial">Operação Sincronizada</span></h2>
-            <p class="slide-subtitle">Clique nas abas abaixo para comparar o cenário operacional tradicional com a arquitetura implementada no sistema.</p>
-
-            <div class="tab-switcher">
-                <button class="tab-option active" onclick="switchCompareTab('depois', this)">✅ Cenário Atual (Com o Sistema)</button>
-                <button class="tab-option" onclick="switchCompareTab('antes', this)">⚠️ Cenário Anterior (Manual)</button>
-            </div>
-
-            <div id="compare-content" class="grid-3"></div>
-        </section>
-
-        <!-- SLIDE 3: ARQUITETURA TÉCNICA -->
-        <section class="slide" data-title="03. Arquitetura & Stack">
-            <div class="kicker">🏗️ Engenharia de Software</div>
-            <h2 class="slide-title">Arquitetura Modular e <span class="gold">Sincronização Cloud</span></h2>
-            <p class="slide-subtitle">Selecione cada camada da arquitetura abaixo para inspecionar as tecnologias e decisões técnicas aplicadas.</p>
-
-            <div class="arch-nodes">
-                <div class="arch-node selected" onclick="inspectArch(0, this)">
-                    <span class="icon">🖥️</span>
-                    <div class="node-title">Interface & UX</div>
-                    <span class="node-tag">HTML5 • CSS3 • JS ES6+</span>
-                </div>
-                <div class="arch-node" onclick="inspectArch(1, this)">
-                    <span class="icon">🔐</span>
-                    <div class="node-title">Segurança & Perfis</div>
-                    <span class="node-tag">Gatekeeper • RBAC</span>
-                </div>
-                <div class="arch-node" onclick="inspectArch(2, this)">
-                    <span class="icon">🗄️</span>
-                    <div class="node-title">Banco & Tempo Real</div>
-                    <span class="node-tag">Supabase • Polling 1s</span>
-                </div>
-                <div class="arch-node" onclick="inspectArch(3, this)">
-                    <span class="icon">🖨️</span>
-                    <div class="node-title">Motor Documental A4</div>
-                    <span class="node-tag">Print CSS • e-Social</span>
-                </div>
-            </div>
-
-            <div class="arch-inspector" id="arch-inspector"></div>
-        </section>
-
-        <!-- SLIDE 4: MOTOR DE ASO E DOCUMENTOS -->
-        <section class="slide" data-title="04. Gerador de ASO & e-Social">
-            <div class="kicker">📄 Automação Documental</div>
-            <h2 class="slide-title">Emissão Inteligente de <span class="gold">ASO, Prontuário e Psicossocial</span></h2>
-            <p class="slide-subtitle">Explore as funcionalidades embarcadas no gerador oficial de documentos (<code>documentos.html</code>).</p>
-
-            <div class="aso-explorer">
-                <div>
-                    <button class="aso-menu-btn active" onclick="selectAsoFeature(0, this)">
-                        <span>1. Vínculo Estrito Empresa × Função (PGR)</span>
-                        <span>➔</span>
-                    </button>
-                    <button class="aso-menu-btn" onclick="selectAsoFeature(1, this)">
-                        <span>2. Datas Individuais & Exames Extras</span>
-                        <span>➔</span>
-                    </button>
-                    <button class="aso-menu-btn" onclick="selectAsoFeature(2, this)">
-                        <span>3. Mapeamento Automático e-Social</span>
-                        <span>➔</span>
-                    </button>
-                    <button class="aso-menu-btn" onclick="selectAsoFeature(3, this)">
-                        <span>4. Pacote Completo de Impressão A4</span>
-                        <span>➔</span>
-                    </button>
-                </div>
-
-                <div class="aso-preview" id="aso-preview"></div>
-            </div>
-        </section>
-
-        <!-- SLIDE 5: CONTROLE DE ACESSO (RBAC) -->
-        <section class="slide" data-title="05. Controle por Setor">
-            <div class="kicker">🛡️ Governança & Operação</div>
-            <h2 class="slide-title">Interfaces Dedicadas por <span class="imperial">Perfil de Acesso</span></h2>
-            <p class="slide-subtitle">Selecione um perfil operacional para visualizar o escopo de telas e permissões atribuídas.</p>
-
-            <div class="role-pills">
-                <button class="role-btn active" onclick="selectRole('recepcao', this)">🏢 Recepção</button>
-                <button class="role-btn" onclick="selectRole('setores', this)">🩺 Setores Técnicos</button>
-                <button class="role-btn" onclick="selectRole('gestao', this)">📊 Visão Geral & ASO</button>
-                <button class="role-btn" onclick="selectRole('admin', this)">👑 Painel Admin & Financeiro</button>
-            </div>
-
-            <div class="grid-2" id="role-details"></div>
-        </section>
-
-        <!-- SLIDE 6: MÓDULO FINANCEIRO EM PLANEJAMENTO -->
-        <section class="slide" data-title="06. Módulo Financeiro (Roadmap)">
-            <div class="kicker">🗓️ Próxima Evolução • Em Planejamento</div>
-            <h2 class="slide-title">Aba Financeira & <span class="gold">Faturamento Empresarial</span></h2>
-            <p class="slide-subtitle">Módulo exclusivo para a administração consolidar atendimentos por empresa e período, precificar exames e exportar planilhas prontas para cobrança.</p>
-
-            <div class="grid-3" style="margin-bottom: 20px;">
-                <div class="tech-card gold-accent">
-                    <span class="plan-badge">Etapa 01 • Filtro</span>
-                    <h3>🏢 Empresa & Período</h3>
-                    <p>Seleção da empresa cliente e intervalo de datas (<code>dd/mm/aaaa</code> a <code>dd/mm/aaaa</code>) buscando diretamente na base de atendimentos e exames extras.</p>
-                </div>
-                <div class="tech-card imperial-accent">
-                    <span class="plan-badge">Etapa 02 • Precificação</span>
-                    <h3>💲 Modal de Valores</h3>
-                    <p>Abertura automática de modal zerado listando os exames realizados no período para inserção rápida dos valores unitários cobrados daquela empresa.</p>
-                </div>
-                <div class="tech-card gold-accent">
-                    <span class="plan-badge">Etapa 03 • Relatório</span>
-                    <h3>📊 Desmembramento & Excel</h3>
-                    <p>Tabela titulada <strong>Faturamento "Empresa"</strong> listando cada exame em linha individual (Data, Nome, CPF, DN, Exame e Valor) com exportação direta em <code>.xlsx</code>.</p>
-                </div>
-            </div>
-
-            <div class="tech-card imperial-accent" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-                <div>
-                    <h3 style="color: var(--gold-light);">🔒 Acesso Restrito ao Perfil Administrador</h3>
-                    <p>Visibilidade controlada exclusivamente para o usuário <strong>Admin</strong>, integrando os exames padrão e os exames extras registrados na emissão do ASO.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SLIDE 7: IMPACTO E RESULTADOS -->
-        <section class="slide" data-title="07. Impacto e Ganhos">
-            <div class="kicker">📈 Valor Entregue</div>
-            <h2 class="slide-title">Ganhos Diretos para a <span class="gold">Clínica Monad</span></h2>
-            <p class="slide-subtitle">Benefícios operacionais consolidados com a implantação da plataforma.</p>
-
-            <div class="grid-4" style="margin-bottom: 22px;">
-                <div class="metric-card">
-                    <div class="metric-value" data-target="100" data-suffix="%">0%</div>
-                    <div style="font-size: 13px; font-weight: 700; color: #fff;">Rastreabilidade</div>
-                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Status por setor em tempo real</div>
-                    <div class="metric-bar"><div class="metric-bar-fill" data-width="100%"></div></div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-value" data-target="5" data-suffix=" Módulos">0</div>
-                    <div style="font-size: 13px; font-weight: 700; color: #fff;">Setores Conectados</div>
-                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Clínico, RX, Fono, Lab e Médico</div>
-                    <div class="metric-bar"><div class="metric-bar-fill" data-width="92%"></div></div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-value" data-target="1" data-suffix="s">0s</div>
-                    <div style="font-size: 13px; font-weight: 700; color: #fff;">Sincronização Ativa</div>
-                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Atualização a cada 1 segundos</div>
-                    <div class="metric-bar"><div class="metric-bar-fill" data-width="95%"></div></div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-value" data-target="4" data-suffix=" Docs">0</div>
-                    <div style="font-size: 13px; font-weight: 700; color: #fff;">Emissão Unificada</div>
-                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">ASO 2 vias, Prontuário e Psico</div>
-                    <div class="metric-bar"><div class="metric-bar-fill" data-width="96%"></div></div>
-                </div>
-            </div>
-
-            <div class="tech-card gold-accent" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
-                <div>
-                    <h3 style="color: var(--gold-light);">✨ Preparado para Uso Diário em Desktop, Tablet e Smartphone</h3>
-                    <p>Interface responsiva com suporte a <strong>Modo Claro e Modo Escuro</strong>, máscaras automáticas de CPF/Telefone e validação de dados.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SLIDE 8: PROPOSTA DE VALOR -->
-        <section class="slide" data-title="08. Proposta de Valor">
-            <div class="kicker">💎 Investimento & Retorno</div>
-            <h2 class="slide-title">Proposta de Valor & <span class="gold">Modelos de Contratação</span></h2>
-            <p class="slide-subtitle">Solução desenvolvida exclusivamente para a realidade operacional da Clínica Monad — sem limites por usuário e com 100% de aderência ao fluxo da clínica.</p>
-
-            <div class="pricing-grid">
-                <div class="pricing-card featured" onclick="selectPricingPlan(this)">
-                    <span class="pricing-badge">⭐ Modelo 01 • Licenciamento Mensal</span>
-                    <h3 style="font-size: 18px; color: #fff;">Mensalidade + Manutenção & Atualizações</h3>
-                    <div class="price-tag">R$ 600,00 <span>/ mês</span> + R$ 250,00 <span>(atualizações)</span></div>
-                    <div style="font-size: 12px; color: var(--gold-light);">Taxa única de implantação e treinamento: <strong>R$ 1.500,00</strong></div>
-                    <ul class="value-list">
-                        <li><span style="color: var(--gold);">✓</span> R$ 600,00 de licença de uso mensal com usuários e atendimentos ilimitados</li>
-                        <li><span style="color: var(--gold);">✓</span> R$ 250,00 mensais dedicados a suporte técnico e trabalho em novas atualizações</li>
-                        <li><span style="color: var(--gold);">✓</span> Sincronização em tempo real (1s) e hospedagem cloud inclusa</li>
-                        <li><span style="color: var(--gold);">✓</span> Evolução contínua do sistema conforme novas demandas da clínica</li>
-                    </ul>
-                </div>
-
-                <div class="pricing-card" onclick="selectPricingPlan(this)">
-                    <span class="pricing-badge">🏛️ Modelo 02 • Valor Fixo + Atualizações</span>
-                    <h3 style="font-size: 18px; color: #fff;">Aquisição do Sistema Personalizado</h3>
-                    <div class="price-tag">R$ 1.800,00 <span>(valor fixo)</span> + R$ 250,00 <span>/ mês</span></div>
-                    <div style="font-size: 12px; color: var(--imperial-bright);">Taxa única de implantação e treinamento: <strong>R$ 1.500,00</strong></div>
-                    <ul class="value-list">
-                        <li><span style="color: var(--imperial-bright);">✓</span> Pagamento único fixo de R$ 1.800,00 pelo sistema customizado</li>
-                        <li><span style="color: var(--imperial-bright);">✓</span> R$ 250,00 mensais para manutenção técnica, suporte e trabalho em atualizações</li>
-                        <li><span style="color: var(--imperial-bright);">✓</span> Treinamento presencial/remoto da recepção, médicos e técnicos</li>
-                        <li><span style="color: var(--imperial-bright);">✓</span> Alta previsibilidade de custo após a aquisição inicial</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- SLIDE 9: ENCERRAMENTO -->
-        <section class="slide" data-title="09. Conclusão">
-            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; max-width: 780px; width: 100%; margin: 0 auto;">
-                <div class="hero-logo-wrapper" style="display: flex; align-items: center; justify-content: center; margin: 0 auto 22px auto; padding: 16px 24px;">
-                    <img src="logo monad.png" alt="Clínica Monad" style="max-width: 165px; height: auto; display: block;">
-                </div>
-                <div class="kicker" style="margin: 0 auto 14px auto;">🚀 Sistema Pronto para Operação</div>
-                <h2 class="slide-title" style="text-align: center;">Obrigado pela Confiança, <span class="gold">Clínica Monad</span></h2>
-                <p class="slide-subtitle" style="margin: 0 auto 28px auto; text-align: center;">
-                    O ecossistema encontra-se estruturado, integrado ao banco de dados e alinhado às rotinas de Medicina e Segurança do Trabalho — pronto para evoluir com a nova Aba Financeira.
-                </p>
-                <div style="display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; width: 100%;">
-                    <button class="cta-primary" onclick="goToSlide(0)">↺ Reiniciar Apresentação</button>
-                    <button class="pill-btn" style="padding: 13px 22px; font-size: 14px; border-color: var(--gold);" onclick="goToSlide(7)">💎 Rever Proposta de Valor</button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Barra Inferior -->
-    <footer class="bottombar">
-        <div style="font-size: 12px; color: var(--text-muted);" id="footer-slide-title">01. Visão Executiva</div>
-        <div class="slide-dots" id="slide-dots"></div>
-        <div class="nav-controls">
-            <button class="nav-btn" id="btn-prev" onclick="prevSlide()">← Anterior</button>
-            <button class="nav-btn" id="btn-next" onclick="nextSlide()">Próximo →</button>
-        </div>
-    </footer>
-
-    <!-- Gaveta de Índice -->
-    <div class="drawer-overlay" id="drawer-overlay" onclick="if(event.target === this) toggleDrawer()">
-        <div class="drawer-panel">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <strong style="color: var(--gold-light); font-size: 14px; text-transform: uppercase;">Índice de Slides</strong>
-                <button class="pill-btn" onclick="toggleDrawer()">✕</button>
-            </div>
-            <div id="drawer-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
-        </div>
+    <div class="header-right">
+      <span class="slide-badge-count" id="slideCounter">Slide 1 / 7</span>
+      <button class="btn" id="btnFullscreen" title="Tela Cheia">⛶ Tela Cheia</button>
     </div>
+  </header>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
 
-    <script>
-        const slides = Array.from(document.querySelectorAll('.slide'));
-        let currentIndex = 0;
+  <!-- Slides Deck -->
+  <main class="viewport">
 
-        // Inicializa Dots e Drawer
-        const dotsContainer = document.getElementById('slide-dots');
-        const drawerList = document.getElementById('drawer-list');
+    <!-- =================================================================
+         SLIDE 1: CAPA
+    ================================================================== -->
+    <section class="slide active">
+      <div class="container">
+        <div class="hero-card">
+          <div class="kicker">Universidade Federal do Oeste do Pará (UFOPA) • IEG</div>
+          <h1 class="title" style="font-size: clamp(2rem, 3.6vw, 3rem); margin-top: 10px;">
+            Algoritmo de Thompson
+          </h1>
+          <p class="subtitle" style="font-size: 1.15rem; margin-top: 10px; max-width: 780px;">
+            Conversão sistemática de Expressões Regulares em Autômatos Finitos Não-Determinísticos com Transições Vazias (<span class="code-inline">NFA-ε</span>).
+          </p>
 
-        slides.forEach((slide, idx) => {
-            const dot = document.createElement('button');
-            dot.className = `dot ${idx === 0 ? 'active' : ''}`;
-            dot.title = slide.dataset.title;
-            dot.onclick = () => goToSlide(idx);
-            dotsContainer.appendChild(dot);
+          <div class="hero-formula">
+            R = a(aa + bb)*b
+          </div>
 
-            const item = document.createElement('button');
-            item.className = `drawer-item ${idx === 0 ? 'active' : ''}`;
-            item.textContent = slide.dataset.title;
-            item.onclick = () => { goToSlide(idx); toggleDrawer(); };
-            drawerList.appendChild(item);
+          <div class="hero-meta">
+            <div class="meta-box">
+              <small>Identificação</small>
+              <span>Equipe 8 — Avaliação II</span>
+            </div>
+            <div class="meta-box">
+              <small>Docente</small>
+              <span>Prof. Éfren L. Souza</span>
+            </div>
+            <div class="meta-box">
+              <small>Alfabeto de Entrada</small>
+              <span style="font-family: var(--font-mono); color: var(--blue-primary);">Σ = {a, b}</span>
+            </div>
+            <div class="meta-box">
+              <small>Campus</small>
+              <span>Oriximiná — PA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 2: ROTEIRO DA AVALIAÇÃO
+    ================================================================== -->
+    <section class="slide">
+      <div class="container">
+        <div>
+          <div class="kicker">Organização da Apresentação</div>
+          <h2 class="title">Etapas Solicitadas para a Equipe 8</h2>
+          <p class="subtitle">Resolução completa da expressão regular <span class="code-inline">R = a(aa + bb)*b</span> seguindo os quatro critérios da avaliação:</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card" style="border-top: 4px solid var(--blue-primary);">
+            <div style="font-size: 0.8rem; font-weight: 800; color: var(--blue-primary); margin-bottom: 6px;">ITEM (A)</div>
+            <h3 style="font-size: 1.08rem; margin-bottom: 8px;">Descrição da Linguagem</h3>
+            <p style="font-size: 0.92rem; color: var(--text-body); line-height: 1.55;">
+              Definir formalmente o conjunto <span style="font-family: var(--font-mono);">L(R)</span> e apresentar exemplos claros de palavras <strong>aceitas</strong> e <strong>não aceitas</strong>.
+            </p>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--indigo-primary);">
+            <div style="font-size: 0.8rem; font-weight: 800; color: var(--indigo-primary); margin-bottom: 6px;">ITEM (B)</div>
+            <h3 style="font-size: 1.08rem; margin-bottom: 8px;">Decomposição até o Caso Base</h3>
+            <p style="font-size: 0.92rem; color: var(--text-body); line-height: 1.55;">
+              Quebrar a expressão em árvore sintática respeitando a precedência (<span style="font-family: var(--font-mono);">*</span> &gt; <span style="font-family: var(--font-mono);">⊙</span> &gt; <span style="font-family: var(--font-mono);">+</span>) até isolar os símbolos <span style="font-family: var(--font-mono);">a</span> e <span style="font-family: var(--font-mono);">b</span>.
+            </p>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--amber-primary);">
+            <div style="font-size: 0.8rem; font-weight: 800; color: var(--amber-primary); margin-bottom: 6px;">ITEM (C)</div>
+            <h3 style="font-size: 1.08rem; margin-bottom: 8px;">Construção da Máquina</h3>
+            <p style="font-size: 0.92rem; color: var(--text-body); line-height: 1.55;">
+              Montar de baixo para cima (<em>bottom-up</em>) o <span style="font-family: var(--font-mono);">NFA-ε</span> utilizando os moldes estruturais de Thompson com transições-<span style="font-family: var(--font-mono);">ε</span>.
+            </p>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--emerald-primary);">
+            <div style="font-size: 0.8rem; font-weight: 800; color: var(--emerald-primary); margin-bottom: 6px;">ITEM (D) • 4º MEMBRO</div>
+            <h3 style="font-size: 1.08rem; margin-bottom: 8px;">Processamento de Palavra</h3>
+            <p style="font-size: 0.92rem; color: var(--text-body); line-height: 1.55;">
+              Executar passo a passo uma palavra no autômato resultante, demonstrando a computação formal (<span style="font-family: var(--font-mono);">⊢</span>) até a aceitação.
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--blue-soft); border-color: var(--blue-border); padding: 14px 20px;">
+          <p style="font-size: 0.94rem; color: var(--text-main);">
+            <strong>Regra de Ouro do Algoritmo de Thompson:</strong> Cada subexpressão gera uma submáquina com <strong>exatamente 1 estado inicial</strong> e <strong>1 estado final</strong>, permitindo acoplá-las sem ambiguidade usando transições vazias (<span style="font-family: var(--font-mono); color: var(--amber-primary); font-weight: 800;">ε</span>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 3: ITEM (A) - DESCRIÇÃO DA LINGUAGEM
+    ================================================================== -->
+    <section class="slide">
+      <div class="container">
+        <div>
+          <div class="kicker">Item (a) • Análise Semântica</div>
+          <h2 class="title">Descrição da Linguagem <span class="code-inline">L(R)</span></h2>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left Explanation -->
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Regra de Formação</h3>
+              <p style="font-size: 0.95rem; color: var(--text-body); line-height: 1.6;">
+                Sobre o alfabeto <span style="font-family: var(--font-mono);">Σ = {a, b}</span>, <span style="font-family: var(--font-mono);">L(R)</span> reconhece todas as palavras que:
+              </p>
+              <ul style="margin: 10px 0 12px 22px; color: var(--text-main); font-size: 0.95rem; line-height: 1.75;">
+                <li><strong>Começam</strong> obrigatoriamente com <span class="code-inline">a</span>;</li>
+                <li><strong>Terminam</strong> obrigatoriamente com <span class="code-inline">b</span>;</li>
+                <li>Possuem no <strong>miolo</strong> zero ou mais repetições dos blocos pares <span class="code-inline">aa</span> ou <span class="code-inline">bb</span>.</li>
+              </ul>
+              <div style="background: var(--bg-subtle); border: 1.5px solid var(--border-medium); padding: 10px 14px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: var(--blue-dark);">
+                L(R) = { a · w · b | w ∈ {aa, bb}* }
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap: 12px;">
+              <div style="background: var(--emerald-soft); border: 1.5px solid var(--emerald-border); border-radius: 10px; padding: 12px;">
+                <div style="font-size: 0.8rem; font-weight: 800; color: var(--emerald-primary); margin-bottom: 6px;">✓ PALAVRAS ACEITAS</div>
+                <div style="font-family: var(--font-mono); font-size: 0.88rem; color: var(--text-main); line-height: 1.65;">
+                  • <strong>ab</strong> (0 repetições)<br/>
+                  • <strong>aaab</strong> (a · aa · b)<br/>
+                  • <strong>abbb</strong> (a · bb · b)<br/>
+                  • <strong>abbaab</strong> (a · bb · aa · b)
+                </div>
+              </div>
+              <div style="background: var(--rose-soft); border: 1.5px solid var(--rose-border); border-radius: 10px; padding: 12px;">
+                <div style="font-size: 0.8rem; font-weight: 800; color: var(--rose-primary); margin-bottom: 6px;">✕ NÃO ACEITAS</div>
+                <div style="font-family: var(--font-mono); font-size: 0.88rem; color: var(--text-main); line-height: 1.65;">
+                  • <strong>ε</strong> (palavra vazia)<br/>
+                  • <strong>baab</strong> (começa com b)<br/>
+                  • <strong>aaba</strong> (termina com a)<br/>
+                  • <strong>aab</strong> (miolo 'a' ímpar)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Tester -->
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 style="font-size: 1.1rem; margin-bottom: 6px;">Validador Interativo ao Vivo</h3>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">
+                Teste qualquer palavra ou clique nos botões abaixo para verificar a decomposição:
+              </p>
+
+              <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <input type="text" id="wordInput" value="aaab" maxlength="24" placeholder="Digite uma palavra (ex: abbaab)"
+                  style="flex: 1; padding: 10px 14px; font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; border: 2px solid var(--border-medium); border-radius: 8px; outline: none;" />
+                <button class="btn btn-primary" id="btnCheckWord">Testar</button>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;">
+                <button class="chip ok" data-word="ab">ab</button>
+                <button class="chip ok" data-word="aaab">aaab</button>
+                <button class="chip ok" data-word="abbb">abbb</button>
+                <button class="chip ok" data-word="abbaab">abbaab</button>
+                <button class="chip no" data-word="">ε (vazia)</button>
+                <button class="chip no" data-word="baab">baab</button>
+                <button class="chip no" data-word="aab">aab</button>
+                <button class="chip no" data-word="aaba">aaba</button>
+              </div>
+            </div>
+
+            <div id="wordResultCard" style="background: var(--emerald-soft); border: 2px solid var(--emerald-border); border-radius: 12px; padding: 16px;">
+              <div id="wordResultBadge" style="display: inline-block; background: var(--emerald-primary); color: #fff; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
+                ACEITA ∈ L(R)
+              </div>
+              <p id="wordResultDesc" style="font-size: 0.94rem; color: var(--text-main); line-height: 1.55;">
+                Decomposição válida: <strong>[a]</strong> · <strong>[aa]</strong> · <strong>[b]</strong>. Inicia com <strong>a</strong>, termina com <strong>b</strong> e o centro contém apenas blocos pares.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 4: ITEM (B) - ÁRVORE DE DECOMPOSIÇÃO
+    ================================================================== -->
+    <section class="slide">
+      <div class="container">
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div class="kicker">Item (b) • Análise Sintática</div>
+            <h2 class="title">Decomposição da Expressão até o Caso Base</h2>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn" id="btnTreeReset">Ocultar Níveis</button>
+            <button class="btn btn-primary" id="btnTreeStep">Revelar Próximo Nível (5/5)</button>
+          </div>
+        </div>
+
+        <div class="diagram-stage">
+          <svg viewBox="0 0 1100 410" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="treeArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+
+            <!-- Level 0 -->
+            <g class="tree-group" data-lvl="0">
+              <rect x="400" y="10" width="300" height="46" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+              <text x="550" y="38" text-anchor="middle" fill="#1e3a8a" font-family="monospace" font-size="18" font-weight="bold">R = a(aa + bb)*b</text>
+            </g>
+
+            <!-- Level 1 -->
+            <g class="tree-group" data-lvl="1">
+              <line x1="470" y1="56" x2="230" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#treeArr)"/>
+              <line x1="550" y1="56" x2="550" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#treeArr)"/>
+              <line x1="630" y1="56" x2="820" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#treeArr)"/>
+
+              <rect x="140" y="100" width="180" height="48" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+              <text x="230" y="120" text-anchor="middle" fill="#065f46" font-family="sans-serif" font-size="12" font-weight="bold">R1 (Caso Base)</text>
+              <text x="230" y="139" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="17" font-weight="bold">a</text>
+
+              <circle cx="550" cy="124" r="18" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/>
+              <text x="550" y="130" text-anchor="middle" fill="#3730a3" font-family="monospace" font-size="18" font-weight="bold">⊙</text>
+
+              <rect x="710" y="100" width="220" height="48" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+              <text x="820" y="120" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="12" font-weight="bold">R2</text>
+              <text x="820" y="139" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="16" font-weight="bold">(aa + bb)*b</text>
+            </g>
+
+            <!-- Level 2 -->
+            <g class="tree-group" data-lvl="2">
+              <line x1="760" y1="148" x2="560" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#treeArr)"/>
+              <line x1="820" y1="148" x2="820" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#treeArr)"/>
+              <line x1="880" y1="148" x2="990" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#treeArr)"/>
+
+              <rect x="460" y="192" width="200" height="48" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+              <text x="560" y="212" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="12" font-weight="bold">R3</text>
+              <text x="560" y="231" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="16" font-weight="bold">(aa + bb)*</text>
+
+              <circle cx="820" cy="216" r="18" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/>
+              <text x="820" y="222" text-anchor="middle" fill="#3730a3" font-family="monospace" font-size="18" font-weight="bold">⊙</text>
+
+              <rect x="910" y="192" width="160" height="48" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+              <text x="990" y="212" text-anchor="middle" fill="#065f46" font-family="sans-serif" font-size="12" font-weight="bold">R4 (Caso Base)</text>
+              <text x="990" y="231" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="17" font-weight="bold">b</text>
+            </g>
+
+            <!-- Level 3 -->
+            <g class="tree-group" data-lvl="3">
+              <line x1="510" y1="240" x2="410" y2="274" stroke="#475569" stroke-width="2" marker-end="url(#treeArr)"/>
+              <line x1="600" y1="240" x2="650" y2="274" stroke="#475569" stroke-width="2" marker-end="url(#treeArr)"/>
+
+              <rect x="315" y="278" width="190" height="44" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+              <text x="410" y="296" text-anchor="middle" fill="#2563eb" font-family="sans-serif" font-size="11" font-weight="bold">R5</text>
+              <text x="410" y="314" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="16" font-weight="bold">aa + bb</text>
+
+              <circle cx="655" cy="300" r="18" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+              <text x="655" y="308" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="22" font-weight="bold">*</text>
+            </g>
+
+            <!-- Level 4 -->
+            <g class="tree-group" data-lvl="4">
+              <line x1="355" y1="322" x2="210" y2="342" stroke="#475569" stroke-width="1.8" marker-end="url(#treeArr)"/>
+              <line x1="410" y1="322" x2="410" y2="338" stroke="#475569" stroke-width="1.8" marker-end="url(#treeArr)"/>
+              <line x1="465" y1="322" x2="620" y2="342" stroke="#475569" stroke-width="1.8" marker-end="url(#treeArr)"/>
+
+              <rect x="145" y="340" width="130" height="32" rx="8" fill="#f8fafc" stroke="#4f46e5" stroke-width="2"/>
+              <text x="210" y="361" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">R6 = aa</text>
+
+              <circle cx="410" cy="356" r="15" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+              <text x="410" y="362" text-anchor="middle" fill="#3730a3" font-family="monospace" font-size="18" font-weight="bold">+</text>
+
+              <rect x="555" y="340" width="130" height="32" rx="8" fill="#f8fafc" stroke="#4f46e5" stroke-width="2"/>
+              <text x="620" y="361" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">R7 = bb</text>
+            </g>
+
+            <!-- Level 5 -->
+            <g class="tree-group" data-lvl="5">
+              <line x1="175" y1="372" x2="115" y2="381" stroke="#475569" stroke-width="1.6"/>
+              <line x1="245" y1="372" x2="305" y2="381" stroke="#475569" stroke-width="1.6"/>
+              <rect x="55" y="380" width="110" height="26" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="110" y="397" text-anchor="middle" fill="#065f46" font-family="monospace" font-size="13" font-weight="bold">R8: a</text>
+              <text x="210" y="398" text-anchor="middle" fill="#4f46e5" font-family="monospace" font-size="15" font-weight="bold">⊙</text>
+              <rect x="255" y="380" width="110" height="26" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="310" y="397" text-anchor="middle" fill="#065f46" font-family="monospace" font-size="13" font-weight="bold">R9: a</text>
+
+              <line x1="585" y1="372" x2="525" y2="381" stroke="#475569" stroke-width="1.6"/>
+              <line x1="655" y1="372" x2="715" y2="381" stroke="#475569" stroke-width="1.6"/>
+              <rect x="465" y="380" width="110" height="26" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="520" y="397" text-anchor="middle" fill="#065f46" font-family="monospace" font-size="13" font-weight="bold">R10: b</text>
+              <text x="620" y="398" text-anchor="middle" fill="#4f46e5" font-family="monospace" font-size="15" font-weight="bold">⊙</text>
+              <rect x="665" y="380" width="110" height="26" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <text x="720" y="397" text-anchor="middle" fill="#065f46" font-family="monospace" font-size="13" font-weight="bold">R11: b</text>
+            </g>
+          </svg>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.9rem; color: var(--text-body);">
+          <span><strong>Folhas (Casos Base):</strong> 3 ocorrências de <span class="code-inline">a</span> (R1, R8, R9) e 3 ocorrências de <span class="code-inline">b</span> (R4, R10, R11).</span>
+          <span><strong>Operadores:</strong> 4 concatenações (<span style="font-family: var(--font-mono);">⊙</span>), 1 união (<span style="font-family: var(--font-mono);">+</span>) e 1 fecho de Kleene (<span style="font-family: var(--font-mono);">*</span>).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 5: ITEM (C) - CONSTRUÇÃO INTERATIVA PASSO A PASSO
+    ================================================================== -->
+    <section class="slide">
+      <div class="container">
+        <div>
+          <div class="kicker">Item (c) • Montagem Bottom-Up</div>
+          <h2 class="title">Construção Interativa das Submáquinas de Thompson</h2>
+        </div>
+
+        <!-- Step Selector Buttons -->
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;" id="builderTabs">
+          <button class="btn-tab active" data-step="1">1. Casos Base (a e b)</button>
+          <button class="btn-tab" data-step="2">2. Concatenação (M6 = aa, M7 = bb)</button>
+          <button class="btn-tab" data-step="3">3. União (M5 = aa + bb)</button>
+          <button class="btn-tab" data-step="4">4. Fecho de Kleene (M3 = (aa + bb)*)</button>
+        </div>
+
+        <div class="builder-layout">
+          <!-- Left Explanatory Panel -->
+          <div class="builder-info">
+            <div>
+              <div id="builderStepTag" style="font-size: 0.78rem; font-weight: 800; color: var(--blue-primary); text-transform: uppercase; margin-bottom: 4px;">
+                Etapa 1 de 4
+              </div>
+              <h3 id="builderStepTitle" style="font-size: 1.15rem; margin-bottom: 10px;">
+                Autômatos Elementares (Casos Base)
+              </h3>
+              <p id="builderStepDesc" style="font-size: 0.92rem; color: var(--text-body); line-height: 1.6;">
+                Para cada símbolo terminal (<span style="font-family: var(--font-mono);">a</span> ou <span style="font-family: var(--font-mono);">b</span>) nas folhas da árvore, criamos um autômato simples com <strong>2 estados</strong> ligados por uma transição rotulada pelo símbolo.
+              </p>
+            </div>
+
+            <div class="rule-callout" id="builderRuleBox">
+              <strong>Regra de Thompson (Base):</strong><br/>
+              • Estado inicial único à esquerda.<br/>
+              • Estado final único à direita.<br/>
+              • Nenhuma transição-ε necessária ainda.
+            </div>
+
+            <div style="display: flex; gap: 8px;">
+              <button class="btn" id="btnBuilderPrev" style="flex: 1; justify-content: center;">← Etapa Anterior</button>
+              <button class="btn btn-primary" id="btnBuilderNext" style="flex: 1; justify-content: center;">Próxima Etapa →</button>
+            </div>
+          </div>
+
+          <!-- Right Large Diagram Canvas -->
+          <div class="diagram-stage" style="min-height: 330px;">
+            <!-- STEP 1 SVG -->
+            <svg id="bSvg1" viewBox="0 0 920 320" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="mBlue1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                </marker>
+              </defs>
+              <!-- Base a -->
+              <rect x="50" y="55" width="380" height="210" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="240" y="92" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="bold">Molde M(a) — Usado em R1, R8, R9</text>
+              <polygon points="95,165 120,175 95,185" fill="#2563eb"/>
+              <circle cx="150" cy="175" r="26" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+              <text x="150" y="181" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="16" font-weight="bold">i</text>
+
+              <line x1="176" y1="175" x2="318" y2="175" stroke="#2563eb" stroke-width="3" marker-end="url(#mBlue1)"/>
+              <rect x="232" y="153" width="30" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+              <text x="247" y="170" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="16" font-weight="bold">a</text>
+
+              <circle cx="350" cy="175" r="26" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+              <circle cx="350" cy="175" r="20" fill="none" stroke="#059669" stroke-width="2"/>
+              <text x="350" y="181" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="16" font-weight="bold">f</text>
+
+              <!-- Base b -->
+              <rect x="490" y="55" width="380" height="210" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="680" y="92" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="bold">Molde M(b) — Usado em R4, R10, R11</text>
+              <polygon points="535,165 560,175 535,185" fill="#2563eb"/>
+              <circle cx="590" cy="175" r="26" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+              <text x="590" y="181" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="16" font-weight="bold">i</text>
+
+              <line x1="616" y1="175" x2="758" y2="175" stroke="#2563eb" stroke-width="3" marker-end="url(#mBlue1)"/>
+              <rect x="672" y="153" width="30" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+              <text x="687" y="170" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="16" font-weight="bold">b</text>
+
+              <circle cx="790" cy="175" r="26" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+              <circle cx="790" cy="175" r="20" fill="none" stroke="#059669" stroke-width="2"/>
+              <text x="790" y="181" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="16" font-weight="bold">f</text>
+            </svg>
+
+            <!-- STEP 2 SVG: CONCATENATION -->
+            <svg id="bSvg2" viewBox="0 0 920 320" style="display:none;" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="mBlue2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                </marker>
+                <marker id="mAmb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+                </marker>
+              </defs>
+
+              <!-- M6: aa -->
+              <rect x="60" y="22" width="800" height="125" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="460" y="48" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="bold">M6 = R8 ⊙ R9 (Subexpressão: aa)</text>
+              <polygon points="120,86 144,96 120,106" fill="#2563eb"/>
+
+              <circle cx="172" cy="96" r="23" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/><text x="172" y="102" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="15" font-weight="bold">q4</text>
+              <line x1="195" y1="96" x2="328" y2="96" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue2)"/>
+              <rect x="248" y="75" width="26" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="261" y="91" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="15" font-weight="bold">a</text>
+
+              <circle cx="356" cy="96" r="23" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/><text x="356" y="102" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="15" font-weight="bold">q5</text>
+              <!-- NEW EPSILON -->
+              <line x1="379" y1="96" x2="528" y2="96" stroke="#d97706" stroke-width="3.5" stroke-dasharray="7,5" marker-end="url(#mAmb2)"/>
+              <rect x="438" y="73" width="32" height="24" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/><text x="454" y="90" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="15" font-weight="bold">ε</text>
+
+              <circle cx="556" cy="96" r="23" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/><text x="556" y="102" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="15" font-weight="bold">q6</text>
+              <line x1="579" y1="96" x2="712" y2="96" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue2)"/>
+              <rect x="632" y="75" width="26" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="645" y="91" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="15" font-weight="bold">a</text>
+
+              <circle cx="740" cy="96" r="23" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+              <circle cx="740" cy="96" r="18" fill="none" stroke="#059669" stroke-width="1.8"/>
+              <text x="740" y="102" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="15" font-weight="bold">q7</text>
+
+              <!-- M7: bb -->
+              <rect x="60" y="170" width="800" height="125" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="460" y="196" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="bold">M7 = R10 ⊙ R11 (Subexpressão: bb)</text>
+              <polygon points="120,234 144,244 120,254" fill="#2563eb"/>
+
+              <circle cx="172" cy="244" r="23" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/><text x="172" y="250" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="15" font-weight="bold">q8</text>
+              <line x1="195" y1="244" x2="328" y2="244" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue2)"/>
+              <rect x="248" y="223" width="26" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="261" y="239" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="15" font-weight="bold">b</text>
+
+              <circle cx="356" cy="244" r="23" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/><text x="356" y="250" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="15" font-weight="bold">q9</text>
+              <!-- NEW EPSILON -->
+              <line x1="379" y1="244" x2="528" y2="244" stroke="#d97706" stroke-width="3.5" stroke-dasharray="7,5" marker-end="url(#mAmb2)"/>
+              <rect x="438" y="221" width="32" height="24" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/><text x="454" y="238" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="15" font-weight="bold">ε</text>
+
+              <circle cx="556" cy="244" r="23" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/><text x="556" y="250" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="15" font-weight="bold">q10</text>
+              <line x1="579" y1="244" x2="712" y2="244" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue2)"/>
+              <rect x="632" y="223" width="26" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="645" y="239" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="15" font-weight="bold">b</text>
+
+              <circle cx="740" cy="244" r="23" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+              <circle cx="740" cy="244" r="18" fill="none" stroke="#059669" stroke-width="1.8"/>
+              <text x="740" y="250" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="15" font-weight="bold">q11</text>
+            </svg>
+
+            <!-- STEP 3 SVG: UNION -->
+            <svg id="bSvg3" viewBox="0 0 920 320" style="display:none;" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="mBlue3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                </marker>
+                <marker id="mAmb3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+                </marker>
+              </defs>
+
+              <text x="460" y="28" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="bold">M5 = M6 + M7 (União: aa + bb)</text>
+
+              <!-- New Start q3 -->
+              <polygon points="45,155 70,165 45,175" fill="#2563eb"/>
+              <circle cx="98" cy="165" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/><text x="98" y="171" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="15" font-weight="bold">q3</text>
+
+              <!-- NEW EPSILON SPLITS -->
+              <path d="M 118 150 L 222 86" stroke="#d97706" stroke-width="3.5" stroke-dasharray="7,5" marker-end="url(#mAmb3)"/>
+              <rect x="152" y="96" width="28" height="22" rx="5" fill="#fffbeb" stroke="#f59e0b"/><text x="166" y="112" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="14" font-weight="bold">ε</text>
+
+              <path d="M 118 180 L 222 244" stroke="#d97706" stroke-width="3.5" stroke-dasharray="7,5" marker-end="url(#mAmb3)"/>
+              <rect x="152" y="210" width="28" height="22" rx="5" fill="#fffbeb" stroke="#f59e0b"/><text x="166" y="226" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="14" font-weight="bold">ε</text>
+
+              <!-- Top Branch (aa) -->
+              <circle cx="250" cy="76" r="21" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="250" y="81" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q4</text>
+              <line x1="271" y1="76" x2="386" y2="76" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue3)"/>
+              <rect x="316" y="56" width="24" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="328" y="71" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="14" font-weight="bold">a</text>
+
+              <circle cx="412" cy="76" r="21" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="412" y="81" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q5</text>
+              <line x1="433" y1="76" x2="548" y2="76" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#mAmb3)"/>
+              <rect x="478" y="56" width="24" height="20" rx="5" fill="#fffbeb" stroke="#fde68a"/><text x="490" y="71" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="14" font-weight="bold">ε</text>
+
+              <circle cx="574" cy="76" r="21" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="574" y="81" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q6</text>
+              <line x1="595" y1="76" x2="710" y2="76" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue3)"/>
+              <rect x="640" y="56" width="24" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="652" y="71" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="14" font-weight="bold">a</text>
+
+              <circle cx="736" cy="76" r="21" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+              <circle cx="736" cy="76" r="16" fill="none" stroke="#059669" stroke-width="1.6"/>
+              <text x="736" y="81" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q7</text>
+
+              <!-- Bottom Branch (bb) -->
+              <circle cx="250" cy="254" r="21" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="250" y="259" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q8</text>
+              <line x1="271" y1="254" x2="386" y2="254" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue3)"/>
+              <rect x="316" y="234" width="24" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="328" y="249" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="14" font-weight="bold">b</text>
+
+              <circle cx="412" cy="254" r="21" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="412" y="259" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q9</text>
+              <line x1="433" y1="254" x2="548" y2="254" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#mAmb3)"/>
+              <rect x="478" y="234" width="24" height="20" rx="5" fill="#fffbeb" stroke="#fde68a"/><text x="490" y="249" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="14" font-weight="bold">ε</text>
+
+              <circle cx="574" cy="254" r="21" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="574" y="259" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q10</text>
+              <line x1="595" y1="254" x2="710" y2="254" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue3)"/>
+              <rect x="640" y="234" width="24" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="652" y="249" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="14" font-weight="bold">b</text>
+
+              <circle cx="736" cy="254" r="21" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+              <circle cx="736" cy="254" r="16" fill="none" stroke="#059669" stroke-width="1.6"/>
+              <text x="736" y="259" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q11</text>
+            </svg>
+
+            <!-- STEP 4 SVG: KLEENE STAR (NON-OVERLAPPING OUTER LOOPS) -->
+            <svg id="bSvg4" viewBox="0 0 920 340" style="display:none;" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="mBlue4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                </marker>
+                <marker id="mAmb4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+                </marker>
+              </defs>
+
+              <!-- New initial/final q2 -->
+              <polygon points="24,160 46,170 24,180" fill="#2563eb"/>
+              <circle cx="72" cy="170" r="23" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+              <circle cx="72" cy="170" r="17" fill="none" stroke="#059669" stroke-width="1.8"/>
+              <text x="72" y="175" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q2</text>
+
+              <!-- q2 -> q3 -->
+              <line x1="95" y1="170" x2="174" y2="170" stroke="#d97706" stroke-width="3.2" stroke-dasharray="7,5" marker-end="url(#mAmb4)"/>
+              <rect x="122" y="148" width="26" height="22" rx="5" fill="#fffbeb" stroke="#f59e0b"/><text x="135" y="164" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="14" font-weight="bold">ε</text>
+
+              <!-- q3 -->
+              <circle cx="202" cy="170" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/><text x="202" y="175" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q3</text>
+
+              <!-- q3 splits -->
+              <path d="M 220 156 L 306 105" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#mAmb4)"/>
+              <text x="255" y="122" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+              <path d="M 220 184 L 306 235" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#mAmb4)"/>
+              <text x="255" y="225" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+              <!-- Top Branch (aa) at y=95 -->
+              <circle cx="332" cy="95" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="332" y="100" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q4</text>
+              <line x1="352" y1="95" x2="458" y2="95" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue4)"/>
+              <rect x="394" y="76" width="22" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd"/><text x="405" y="90" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">a</text>
+
+              <circle cx="484" cy="95" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="484" y="100" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q5</text>
+              <line x1="504" y1="95" x2="610" y2="95" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#mAmb4)"/>
+              <text x="557" y="87" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+              <circle cx="636" cy="95" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="636" y="100" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q6</text>
+              <line x1="656" y1="95" x2="762" y2="95" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue4)"/>
+              <rect x="698" y="76" width="22" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd"/><text x="709" y="90" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">a</text>
+
+              <circle cx="788" cy="95" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+              <circle cx="788" cy="95" r="15" fill="none" stroke="#059669" stroke-width="1.6"/>
+              <text x="788" y="100" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q7</text>
+
+              <!-- OUTER TOP RETURN ARC: q7 -> q3 (high above y=95) -->
+              <path d="M 780 75 C 720 12, 270 12, 208 147" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#mAmb4)"/>
+              <rect x="440" y="16" width="110" height="22" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+              <text x="495" y="31" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="12" font-weight="bold">ε (repete aa)</text>
+
+              <!-- Bottom Branch (bb) at y=245 -->
+              <circle cx="332" cy="245" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="332" y="250" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q8</text>
+              <line x1="352" y1="245" x2="458" y2="245" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue4)"/>
+              <rect x="394" y="226" width="22" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd"/><text x="405" y="240" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">b</text>
+
+              <circle cx="484" cy="245" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="484" y="250" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q9</text>
+              <line x1="504" y1="245" x2="610" y2="245" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#mAmb4)"/>
+              <text x="557" y="237" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+              <circle cx="636" cy="245" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="636" y="250" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q10</text>
+              <line x1="656" y1="245" x2="762" y2="245" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mBlue4)"/>
+              <rect x="698" y="226" width="22" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd"/><text x="709" y="240" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">b</text>
+
+              <circle cx="788" cy="245" r="20" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+              <circle cx="788" cy="245" r="15" fill="none" stroke="#059669" stroke-width="1.6"/>
+              <text x="788" y="250" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q11</text>
+
+              <!-- OUTER BOTTOM RETURN ARC: q11 -> q3 (low below y=245) -->
+              <path d="M 780 265 C 720 328, 270 328, 208 193" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="7,5" marker-end="url(#mAmb4)"/>
+              <rect x="440" y="302" width="110" height="22" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+              <text x="495" y="317" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="12" font-weight="bold">ε (repete bb)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 6: ITEM (C) - MÁQUINA COMPLETA EQUIVALENTE M
+    ================================================================== -->
+    <section class="slide">
+      <div class="container">
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div class="kicker">Item (c) • Visão Panorâmica Final</div>
+            <h2 class="title">Máquina Equivalente Completa <span class="code-inline">M = M1 · M3 · M4</span></h2>
+          </div>
+          <div style="display: flex; gap: 14px; font-size: 0.85rem; font-weight: 600; color: var(--text-body);">
+            <span style="color: var(--blue-primary);">━━ Símbolo (a, b)</span>
+            <span style="color: var(--amber-primary);">┄┄ Transição vazia (ε)</span>
+            <span style="color: var(--emerald-primary);">◎ Aceitação: {q13}</span>
+          </div>
+        </div>
+
+        <div class="diagram-stage">
+          <svg viewBox="0 0 1280 410" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="panBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+              <marker id="panAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+              </marker>
+            </defs>
+
+            <!-- Structural Region Containers -->
+            <rect x="42" y="138" width="215" height="134" rx="14" fill="#eff6ff" fill-opacity="0.55" stroke="#93c5fd" stroke-dasharray="5,4"/>
+            <text x="149" y="158" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">M1 (Prefixo: a)</text>
+
+            <rect x="295" y="12" width="690" height="386" rx="16" fill="#fffbeb" fill-opacity="0.35" stroke="#fcd34d" stroke-dasharray="5,4"/>
+            <text x="640" y="32" text-anchor="middle" fill="#b45309" font-size="12" font-weight="bold">M3 (Fecho de Kleene: (aa + bb)*)</text>
+
+            <rect x="1025" y="138" width="225" height="134" rx="14" fill="#ecfdf5" fill-opacity="0.55" stroke="#6ee7b7" stroke-dasharray="5,4"/>
+            <text x="1137" y="158" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">M4 (Sufixo: b)</text>
+
+            <!-- Start Pointer -->
+            <polygon points="18,195 42,205 18,215" fill="#2563eb"/>
+
+            <!-- M1: q0 --a--> q1 -->
+            <circle cx="72" cy="205" r="22" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/><text x="72" y="211" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q0</text>
+            <line x1="94" y1="205" x2="196" y2="205" stroke="#2563eb" stroke-width="2.8" marker-end="url(#panBlue)"/>
+            <rect x="133" y="185" width="24" height="20" rx="5" fill="#ffffff" stroke="#93c5fd"/><text x="145" y="200" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="14" font-weight="bold">a</text>
+            <circle cx="224" cy="205" r="22" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/><text x="224" y="211" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q1</text>
+
+            <!-- q1 --ε--> q2 -->
+            <line x1="246" y1="205" x2="306" y2="205" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#panAmb)"/>
+            <rect x="265" y="185" width="22" height="20" rx="4" fill="#fffbeb" stroke="#fde68a"/><text x="276" y="200" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="14" font-weight="bold">ε</text>
+
+            <!-- q2 (Entry of M3) -->
+            <circle cx="334" cy="205" r="22" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/><text x="334" y="211" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q2</text>
+
+            <!-- q2 --ε--> q3 -->
+            <line x1="356" y1="205" x2="416" y2="205" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#panAmb)"/>
+            <rect x="375" y="185" width="22" height="20" rx="4" fill="#fffbeb" stroke="#fde68a"/><text x="386" y="200" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="14" font-weight="bold">ε</text>
+
+            <!-- q2 --ε--> q12 (0x Kleene bypass routed cleanly along very top) -->
+            <path d="M 334 183 C 334 25, 1060 25, 1060 181" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="7,5" marker-end="url(#panAmb)"/>
+            <rect x="615" y="42" width="146" height="22" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+            <text x="688" y="57" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="12" font-weight="bold">ε (0 repetições)</text>
+
+            <!-- q3 (Union Split) -->
+            <circle cx="444" cy="205" r="22" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/><text x="444" y="211" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q3</text>
+
+            <!-- q3 -> q4 & q8 -->
+            <path d="M 462 191 L 526 135" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#panAmb)"/>
+            <text x="486" y="154" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <path d="M 462 219 L 526 275" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#panAmb)"/>
+            <text x="486" y="262" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <!-- Top Branch (aa) at y=122 -->
+            <circle cx="550" cy="122" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="550" y="127" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q4</text>
+            <line x1="570" y1="122" x2="652" y2="122" stroke="#2563eb" stroke-width="2.5" marker-end="url(#panBlue)"/>
+            <rect x="600" y="103" width="22" height="19" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="611" y="117" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">a</text>
+
+            <circle cx="678" cy="122" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="678" y="127" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q5</text>
+            <line x1="698" y1="122" x2="780" y2="122" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#panAmb)"/>
+            <text x="739" y="114" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <circle cx="806" cy="122" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="806" y="127" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q6</text>
+            <line x1="826" y1="122" x2="908" y2="122" stroke="#2563eb" stroke-width="2.5" marker-end="url(#panBlue)"/>
+            <rect x="856" y="103" width="22" height="19" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="867" y="117" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">a</text>
+
+            <circle cx="934" cy="122" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="934" y="127" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q7</text>
+
+            <!-- Outer Top Return Arc q7 -> q3 -->
+            <path d="M 922 104 C 845 64, 535 64, 452 183" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#panAmb)"/>
+            <rect x="676" y="68" width="24" height="18" rx="4" fill="#fffbeb" stroke="#fde68a"/><text x="688" y="81" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="12" font-weight="bold">ε</text>
+
+            <!-- Bottom Branch (bb) at y=288 -->
+            <circle cx="550" cy="288" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="550" y="293" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q8</text>
+            <line x1="570" y1="288" x2="652" y2="288" stroke="#2563eb" stroke-width="2.5" marker-end="url(#panBlue)"/>
+            <rect x="600" y="269" width="22" height="19" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="611" y="283" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">b</text>
+
+            <circle cx="678" cy="288" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="678" y="293" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q9</text>
+            <line x1="698" y1="288" x2="780" y2="288" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#panAmb)"/>
+            <text x="739" y="280" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <circle cx="806" cy="288" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="806" y="293" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q10</text>
+            <line x1="826" y1="288" x2="908" y2="288" stroke="#2563eb" stroke-width="2.5" marker-end="url(#panBlue)"/>
+            <rect x="856" y="269" width="22" height="19" rx="4" fill="#ffffff" stroke="#93c5fd"/><text x="867" y="283" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">b</text>
+
+            <circle cx="934" cy="288" r="20" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="934" y="293" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q11</text>
+
+            <!-- Outer Bottom Return Arc q11 -> q3 -->
+            <path d="M 922 306 C 845 352, 535 352, 452 227" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#panAmb)"/>
+            <rect x="676" y="330" width="24" height="18" rx="4" fill="#fffbeb" stroke="#fde68a"/><text x="688" y="343" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="12" font-weight="bold">ε</text>
+
+            <!-- q7 & q11 -> q12 -->
+            <path d="M 951 134 L 1038 192" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#panAmb)"/>
+            <text x="1002" y="156" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <path d="M 951 276 L 1038 218" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#panAmb)"/>
+            <text x="1002" y="262" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <!-- M4: q12 --b--> q13 -->
+            <circle cx="1060" cy="205" r="22" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/><text x="1060" y="211" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q12</text>
+            <line x1="1082" y1="205" x2="1182" y2="205" stroke="#2563eb" stroke-width="2.8" marker-end="url(#panBlue)"/>
+            <rect x="1120" y="185" width="24" height="20" rx="5" fill="#ffffff" stroke="#93c5fd"/><text x="1132" y="200" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="14" font-weight="bold">b</text>
+
+            <circle cx="1212" cy="205" r="23" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+            <circle cx="1212" cy="205" r="17" fill="none" stroke="#059669" stroke-width="2"/>
+            <text x="1212" y="211" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="14" font-weight="bold">q13</text>
+          </svg>
+        </div>
+
+        <div class="card" style="padding: 12px 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.9rem;">
+          <span><strong>Quíntupla Formal M = (Q, Σ, δ, q0, F):</strong></span>
+          <span><strong>Q</strong> = {q0, q1, ..., q13} (14 estados)</span>
+          <span><strong>Σ</strong> = {a, b}</span>
+          <span><strong>Inicial:</strong> q0</span>
+          <span><strong>F</strong> = {q13}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SLIDE 7: ITEM (D) - SIMULADOR INTERATIVO DE PROCESSAMENTO
+    ================================================================== -->
+    <section class="slide">
+      <div class="container">
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div class="kicker">Item (d) • 4º Membro • Execução Dinâmica no NFA-ε</div>
+            <h2 class="title">Simulador Visual de Processamento de Palavra</h2>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <input type="text" id="simCustomInput" value="aaab" maxlength="20" placeholder="Digite uma palavra (ex: abbaab)"
+                style="width: 195px; padding: 6px 12px; font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; border: 2px solid var(--border-medium); border-radius: 8px; outline: none; background: #ffffff; color: var(--text-main);" />
+              <button class="btn btn-primary" id="btnSimLoadCustom" style="padding: 6px 12px;">Carregar</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
+              <button class="chip ok active sim-word-choice" data-word="aaab">aaab</button>
+              <button class="chip ok sim-word-choice" data-word="ab">ab</button>
+              <button class="chip ok sim-word-choice" data-word="abbb">abbb</button>
+              <button class="chip no sim-word-choice" data-word="aab">aab</button>
+              <button class="chip no sim-word-choice" data-word="baab">baab</button>
+              <button class="chip no sim-word-choice" data-word="">ε</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tape & Step Buttons -->
+        <div class="sim-top-bar">
+          <div class="tape-wrapper">
+            <span style="font-size: 0.85rem; font-weight: 800; color: var(--text-body);">FITA DE ENTRADA:</span>
+            <div class="tape-cells" id="simTapeCells"></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="btn" id="btnSimReset">↺ Início</button>
+            <button class="btn" id="btnSimPrev">◀ Anterior</button>
+            <button class="btn btn-primary" id="btnSimNext">Próximo Passo ▶</button>
+          </div>
+        </div>
+
+        <!-- Clean Interactive Automaton SVG -->
+        <div class="diagram-stage" style="padding: 6px;">
+          <svg id="simSvg" viewBox="0 0 1280 330" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="sBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+              <marker id="sAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+              </marker>
+            </defs>
+
+            <!-- Start Triangle -->
+            <polygon points="18,155 42,165 18,175" fill="#2563eb"/>
+
+            <!-- Edges with IDs for Highlighting -->
+            <line id="edge-q0-q1" class="sim-edge" x1="94" y1="165" x2="196" y2="165" stroke="#2563eb" stroke-width="2.8" marker-end="url(#sBlue)"/>
+            <rect x="133" y="145" width="24" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="145" y="160" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="14" font-weight="bold">a</text>
+
+            <line id="edge-q1-q2" class="sim-edge" x1="246" y1="165" x2="306" y2="165" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#sAmb)"/>
+            <text x="276" y="156" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="14" font-weight="bold">ε</text>
+
+            <line id="edge-q2-q3" class="sim-edge" x1="356" y1="165" x2="416" y2="165" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#sAmb)"/>
+            <text x="386" y="156" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="14" font-weight="bold">ε</text>
+
+            <!-- Bypass q2 -> q12 -->
+            <path id="edge-q2-q12" class="sim-edge" d="M 334 143 C 334 10, 1060 10, 1060 141" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="7,5" marker-end="url(#sAmb)"/>
+            <rect x="642" y="20" width="92" height="20" rx="5" fill="#fffbeb" stroke="#f59e0b"/><text x="688" y="34" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="12" font-weight="bold">ε (0x)</text>
+
+            <!-- q3 splits -->
+            <path id="edge-q3-q4" class="sim-edge" d="M 462 151 L 526 105" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#sAmb)"/>
+            <text x="486" y="120" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <path id="edge-q3-q8" class="sim-edge" d="M 462 179 L 526 225" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#sAmb)"/>
+            <text x="486" y="216" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <!-- Top branch aa (y=94) -->
+            <line id="edge-q4-q5" class="sim-edge" x1="570" y1="94" x2="652" y2="94" stroke="#2563eb" stroke-width="2.5" marker-end="url(#sBlue)"/>
+            <rect x="600" y="75" width="22" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd"/><text x="611" y="89" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">a</text>
+
+            <line id="edge-q5-q6" class="sim-edge" x1="698" y1="94" x2="780" y2="94" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#sAmb)"/>
+            <text x="739" y="86" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <line id="edge-q6-q7" class="sim-edge" x1="826" y1="94" x2="908" y2="94" stroke="#2563eb" stroke-width="2.5" marker-end="url(#sBlue)"/>
+            <rect x="856" y="75" width="22" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd"/><text x="867" y="89" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">a</text>
+
+            <!-- Outer Top Return q7 -> q3 -->
+            <path id="edge-q7-q3" class="sim-edge" d="M 922 76 C 845 42, 535 42, 452 143" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#sAmb)"/>
+            <text x="688" y="55" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="12" font-weight="bold">ε</text>
+
+            <!-- Bottom branch bb (y=236) -->
+            <line id="edge-q8-q9" class="sim-edge" x1="570" y1="236" x2="652" y2="236" stroke="#2563eb" stroke-width="2.5" marker-end="url(#sBlue)"/>
+            <rect x="600" y="217" width="22" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd"/><text x="611" y="231" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">b</text>
+
+            <line id="edge-q9-q10" class="sim-edge" x1="698" y1="236" x2="780" y2="236" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#sAmb)"/>
+            <text x="739" y="228" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <line id="edge-q10-q11" class="sim-edge" x1="826" y1="236" x2="908" y2="236" stroke="#2563eb" stroke-width="2.5" marker-end="url(#sBlue)"/>
+            <rect x="856" y="217" width="22" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd"/><text x="867" y="231" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="13" font-weight="bold">b</text>
+
+            <!-- Outer Bottom Return q11 -> q3 -->
+            <path id="edge-q11-q3" class="sim-edge" d="M 922 254 C 845 294, 535 294, 452 187" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#sAmb)"/>
+            <text x="688" y="286" text-anchor="middle" fill="#b45309" font-family="monospace" font-size="12" font-weight="bold">ε</text>
+
+            <!-- q7 & q11 -> q12 -->
+            <path id="edge-q7-q12" class="sim-edge" d="M 951 106 L 1038 152" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#sAmb)"/>
+            <text x="1002" y="122" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <path id="edge-q11-q12" class="sim-edge" d="M 951 224 L 1038 178" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#sAmb)"/>
+            <text x="1002" y="216" fill="#b45309" font-family="monospace" font-size="13" font-weight="bold">ε</text>
+
+            <!-- q12 -> q13 -->
+            <line id="edge-q12-q13" class="sim-edge" x1="1082" y1="165" x2="1182" y2="165" stroke="#2563eb" stroke-width="2.8" marker-end="url(#sBlue)"/>
+            <rect x="1120" y="145" width="24" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd"/><text x="1132" y="160" text-anchor="middle" fill="#1d4ed8" font-family="monospace" font-size="14" font-weight="bold">b</text>
+
+            <!-- Nodes -->
+            <g class="sim-node" id="snode-q0"><circle class="node-bg" cx="72" cy="165" r="21" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/><text x="72" y="170" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q0</text></g>
+            <g class="sim-node" id="snode-q1"><circle class="node-bg" cx="224" cy="165" r="21" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="224" y="170" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q1</text></g>
+            <g class="sim-node" id="snode-q2"><circle class="node-bg" cx="334" cy="165" r="21" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><text x="334" y="170" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q2</text></g>
+            <g class="sim-node" id="snode-q3"><circle class="node-bg" cx="444" cy="165" r="21" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><text x="444" y="170" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q3</text></g>
+
+            <g class="sim-node" id="snode-q4"><circle class="node-bg" cx="550" cy="94" r="19" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="550" y="99" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="bold">q4</text></g>
+            <g class="sim-node" id="snode-q5"><circle class="node-bg" cx="678" cy="94" r="19" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="678" y="99" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="bold">q5</text></g>
+            <g class="sim-node" id="snode-q6"><circle class="node-bg" cx="806" cy="94" r="19" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="806" y="99" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="bold">q6</text></g>
+            <g class="sim-node" id="snode-q7"><circle class="node-bg" cx="934" cy="94" r="19" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="934" y="99" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="bold">q7</text></g>
+
+            <g class="sim-node" id="snode-q8"><circle class="node-bg" cx="550" cy="236" r="19" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="550" y="241" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="bold">q8</text></g>
+            <g class="sim-node" id="snode-q9"><circle class="node-bg" cx="678" cy="236" r="19" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="678" y="241" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="bold">q9</text></g>
+            <g class="sim-node" id="snode-q10"><circle class="node-bg" cx="806" cy="236" r="19" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="806" y="241" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="bold">q10</text></g>
+            <g class="sim-node" id="snode-q11"><circle class="node-bg" cx="934" cy="236" r="19" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="934" y="241" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="12" font-weight="bold">q11</text></g>
+
+            <g class="sim-node" id="snode-q12"><circle class="node-bg" cx="1060" cy="165" r="21" fill="#ffffff" stroke="#64748b" stroke-width="2"/><text x="1060" y="170" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q12</text></g>
+            <g class="sim-node" id="snode-q13">
+              <circle class="node-bg" cx="1212" cy="165" r="22" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+              <circle cx="1212" cy="165" r="16" fill="none" stroke="#059669" stroke-width="1.8"/>
+              <text x="1212" y="170" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="13" font-weight="bold">q13</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bottom Narration + Formal Trace -->
+        <div class="sim-bottom-grid">
+          <div class="narration-box" id="simNarrationBox">
+            <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue-primary);" id="simStepBadge">
+              Passo 0 • Estado Inicial
+            </div>
+            <div style="font-size: 0.96rem; font-weight: 600; color: var(--text-main); line-height: 1.45;" id="simNarrationText">
+              A máquina inicia em q0 pronta para ler o primeiro símbolo 'a'.
+            </div>
+          </div>
+
+          <div class="derivation-log" id="simDerivationLog"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="bottom-footer">
+    <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">
+      Atalhos: Setas <span style="font-family: var(--font-mono);">←</span> / <span style="font-family: var(--font-mono);">→</span> para mudar de slide
+    </div>
+    <div class="dots-nav" id="dotsNav"></div>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn" id="btnPrevSlide">← Anterior</button>
+      <button class="btn btn-primary" id="btnNextSlide">Próximo →</button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* ==============================================================
+         1. SLIDE DECK NAVIGATION
+      ============================================================== */
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const counterEl = document.getElementById('slideCounter');
+      const fillEl = document.getElementById('progressFill');
+      const dotsEl = document.getElementById('dotsNav');
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => showSlide(i));
+        dotsEl.appendChild(dot);
+      });
+
+      function showSlide(idx) {
+        if (idx < 0 || idx >= total) return;
+        current = idx;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        counterEl.textContent = `Slide ${current + 1} / ${total}`;
+        fillEl.style.width = `${((current + 1) / total) * 100}%`;
+        Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      document.getElementById('btnPrevSlide').addEventListener('click', () => showSlide(current - 1));
+      document.getElementById('btnNextSlide').addEventListener('click', () => showSlide(current + 1));
+
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+          if (e.key === 'Enter') {
+            if (document.activeElement.id === 'wordInput') checkWordInput();
+            else if (document.activeElement.id === 'simCustomInput') loadCustomSimWord();
+          }
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') showSlide(current + 1);
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') showSlide(current - 1);
+      });
+
+      /* ==============================================================
+         2. SLIDE 3: WORD VALIDATOR
+      ============================================================== */
+      const wordInput = document.getElementById('wordInput');
+      const resultCard = document.getElementById('wordResultCard');
+      const resultBadge = document.getElementById('wordResultBadge');
+      const resultDesc = document.getElementById('wordResultDesc');
+
+      function checkWordInput() {
+        const val = wordInput.value.trim();
+        const label = val === '' ? 'ε' : val;
+
+        if (!/^[ab]*$/.test(val)) {
+          resultCard.style.background = 'var(--rose-soft)';
+          resultCard.style.borderColor = 'var(--rose-border)';
+          resultBadge.style.background = 'var(--rose-primary)';
+          resultBadge.textContent = 'INVÁLIDA ∉ Σ*';
+          resultDesc.innerHTML = `A palavra <strong>"${label}"</strong> usa símbolos fora de <span style="font-family:monospace;">Σ = {a, b}</span>.`;
+          return;
+        }
+
+        if (/^a(aa|bb)*b$/.test(val)) {
+          const mid = val.slice(1, -1);
+          const blocks = mid.match(/.{1,2}/g) || [];
+          const parts = blocks.length > 0
+            ? `<strong>[a]</strong> · ${blocks.map(b => `<strong>[${b}]</strong>`).join(' · ')} · <strong>[b]</strong>`
+            : `<strong>[a]</strong> · <em>(ε — 0 repetições)</em> · <strong>[b]</strong>`;
+
+          resultCard.style.background = 'var(--emerald-soft)';
+          resultCard.style.borderColor = 'var(--emerald-border)';
+          resultBadge.style.background = 'var(--emerald-primary)';
+          resultBadge.textContent = `ACEITA: "${label}" ∈ L(R)`;
+          resultDesc.innerHTML = `Decomposição válida: ${parts}. Inicia com <strong>a</strong>, termina com <strong>b</strong> e o centro contém apenas pares <strong>aa</strong> ou <strong>bb</strong>.`;
+        } else {
+          let reason = '';
+          if (val === '') reason = 'A palavra vazia <strong>ε</strong> não possui o prefixo <strong>a</strong> nem o sufixo <strong>b</strong>.';
+          else if (val[0] !== 'a') reason = `Começa com <strong>'${val[0]}'</strong>, mas toda palavra de L(R) deve começar com <strong>'a'</strong>.`;
+          else if (val[val.length - 1] !== 'b') reason = `Termina com <strong>'${val[val.length - 1]}'</strong>, mas toda palavra de L(R) deve terminar com <strong>'b'</strong>.`;
+          else reason = `O miolo <strong>"${val.slice(1, -1)}"</strong> não é formado exclusivamente por pares <strong>aa</strong> ou <strong>bb</strong>.`;
+
+          resultCard.style.background = 'var(--rose-soft)';
+          resultCard.style.borderColor = 'var(--rose-border)';
+          resultBadge.style.background = 'var(--rose-primary)';
+          resultBadge.textContent = `REJEITADA: "${label}" ∉ L(R)`;
+          resultDesc.innerHTML = reason;
+        }
+      }
+
+      document.getElementById('btnCheckWord').addEventListener('click', checkWordInput);
+      document.querySelectorAll('[data-word]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          wordInput.value = btn.dataset.word;
+          checkWordInput();
+        });
+      });
+
+      /* ==============================================================
+         3. SLIDE 4: SYNTAX TREE REVEAL
+      ============================================================== */
+      let treeLvl = 5;
+      const treeGroups = Array.from(document.querySelectorAll('.tree-group'));
+      const btnTreeStep = document.getElementById('btnTreeStep');
+
+      function renderTree() {
+        treeGroups.forEach(g => g.classList.toggle('faded', Number(g.dataset.lvl) > treeLvl));
+        btnTreeStep.textContent = treeLvl < 5 ? `Revelar Próximo Nível (${treeLvl}/5)` : 'Todos Níveis Revelados (5/5)';
+      }
+
+      document.getElementById('btnTreeReset').addEventListener('click', () => {
+        treeLvl = 0;
+        renderTree();
+      });
+      btnTreeStep.addEventListener('click', () => {
+        if (treeLvl < 5) {
+          treeLvl++;
+          renderTree();
+        }
+      });
+
+      /* ==============================================================
+         4. SLIDE 5: INTERACTIVE THOMPSON BUILDER
+      ============================================================== */
+      const builderData = {
+        1: {
+          tag: 'Etapa 1 de 4 • Casos Base',
+          title: 'Autômatos Elementares (a e b)',
+          desc: 'Para cada folha da árvore sintática, construímos uma máquina de 2 estados: 1 inicial e 1 final ligados diretamente pelo símbolo terminal.',
+          rule: '<strong>Molde Base:</strong><br/>• 1 estado inicial (azul).<br/>• 1 estado final (verde duplo).<br/>• Transição direta pelo símbolo.'
+        },
+        2: {
+          tag: 'Etapa 2 de 4 • Concatenação (⊙)',
+          title: 'Submáquinas M6 (aa) e M7 (bb)',
+          desc: 'Para concatenar dois autômatos, conectamos o estado final do primeiro ao estado inicial do segundo por meio de uma transição vazia (ε).',
+          rule: '<strong>Regra da Concatenação:</strong><br/>• q5 deixa de ser final e aponta via <strong>ε</strong> para q6.<br/>• q9 deixa de ser final e aponta via <strong>ε</strong> para q10.'
+        },
+        3: {
+          tag: 'Etapa 3 de 4 • União (+)',
+          title: 'Submáquina M5 = M6 + M7 (aa + bb)',
+          desc: 'Para representar a escolha entre aa ou bb, criamos um novo estado inicial (q3) que se bifurca via transições-ε para o início de M6 (q4) e de M7 (q8).',
+          rule: '<strong>Regra da União:</strong><br/>• Novo estado inicial <strong>q3</strong>.<br/>• Duas setas <strong>ε</strong>: q3 → q4 e q3 → q8.<br/>• Mantém os finais q7 e q11.'
+        },
+        4: {
+          tag: 'Etapa 4 de 4 • Fecho de Kleene (*)',
+          title: 'Submáquina M3 = (aa + bb)*',
+          desc: 'Criamos um novo estado inicial/final (q2) para aceitar 0 repetições (ε) e ligamos os finais de M5 (q7 e q11) de volta a q3 via arcos externos ε.',
+          rule: '<strong>Regra do Fecho (*):</strong><br/>• <strong>q2</strong> é inicial e final (aceita ε).<br/>• Seta <strong>ε</strong>: q2 → q3 (entra no loop).<br/>• Arcos externos <strong>ε</strong>: q7 → q3 e q11 → q3.'
+        }
+      };
+
+      let builderStep = 1;
+      function setBuilderStep(st) {
+        builderStep = st;
+        document.querySelectorAll('#builderTabs .btn-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === st));
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById(`bSvg${i}`).style.display = (i === st) ? 'block' : 'none';
+        }
+        const info = builderData[st];
+        document.getElementById('builderStepTag').textContent = info.tag;
+        document.getElementById('builderStepTitle').textContent = info.title;
+        document.getElementById('builderStepDesc').textContent = info.desc;
+        document.getElementById('builderRuleBox').innerHTML = info.rule;
+
+        document.getElementById('btnBuilderPrev').disabled = (st === 1);
+        document.getElementById('btnBuilderNext').disabled = (st === 4);
+      }
+
+      document.querySelectorAll('#builderTabs .btn-tab').forEach(b => {
+        b.addEventListener('click', () => setBuilderStep(Number(b.dataset.step)));
+      });
+      document.getElementById('btnBuilderPrev').addEventListener('click', () => setBuilderStep(builderStep - 1));
+      document.getElementById('btnBuilderNext').addEventListener('click', () => setBuilderStep(builderStep + 1));
+
+      /* ==============================================================
+         5. SLIDE 7: REAL-TIME DYNAMIC NFA-ε SIMULATOR
+      ============================================================== */
+      const nfaEpsTransitions = {
+        q1: [{ to: 'q2', edge: 'edge-q1-q2' }],
+        q2: [
+          { to: 'q3', edge: 'edge-q2-q3' },
+          { to: 'q12', edge: 'edge-q2-q12' }
+        ],
+        q3: [
+          { to: 'q4', edge: 'edge-q3-q4' },
+          { to: 'q8', edge: 'edge-q3-q8' }
+        ],
+        q5: [{ to: 'q6', edge: 'edge-q5-q6' }],
+        q7: [
+          { to: 'q3', edge: 'edge-q7-q3' },
+          { to: 'q12', edge: 'edge-q7-q12' }
+        ],
+        q9: [{ to: 'q10', edge: 'edge-q9-q10' }],
+        q11: [
+          { to: 'q3', edge: 'edge-q11-q3' },
+          { to: 'q12', edge: 'edge-q11-q12' }
+        ]
+      };
+
+      const nfaSymTransitions = {
+        q0: { a: [{ to: 'q1', edge: 'edge-q0-q1' }] },
+        q4: { a: [{ to: 'q5', edge: 'edge-q4-q5' }] },
+        q6: { a: [{ to: 'q7', edge: 'edge-q6-q7' }] },
+        q8: { b: [{ to: 'q9', edge: 'edge-q8-q9' }] },
+        q10: { b: [{ to: 'q11', edge: 'edge-q10-q11' }] },
+        q12: { b: [{ to: 'q13', edge: 'edge-q12-q13' }] }
+      };
+
+      const stateOrder = ['q0', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13'];
+      function sortStates(setOrArr) {
+        const arr = Array.from(setOrArr);
+        return arr.sort((a, b) => stateOrder.indexOf(a) - stateOrder.indexOf(b));
+      }
+
+      function computeEpsClosure(baseStates) {
+        const visited = new Set(baseStates);
+        const queue = [...baseStates];
+        const traversedEdges = new Set();
+
+        while (queue.length > 0) {
+          const curr = queue.shift();
+          const outs = nfaEpsTransitions[curr] || [];
+          for (const tr of outs) {
+            traversedEdges.add(tr.edge);
+            if (!visited.has(tr.to)) {
+              visited.add(tr.to);
+              queue.push(tr.to);
+            }
+          }
+        }
+        return {
+          states: sortStates(visited),
+          edges: Array.from(traversedEdges)
+        };
+      }
+
+      function buildDynamicTrace(word) {
+        const steps = [];
+        const remLabel = (idx) => (idx >= word.length ? 'ε' : word.slice(idx));
+
+        // Step 0: Initial state q0
+        let activeStates = ['q0'];
+        const initClosure = computeEpsClosure(activeStates);
+        steps.push({
+          tapeIdx: 0,
+          rem: remLabel(0),
+          activeNodes: initClosure.states,
+          activeEdges: initClosure.edges,
+          edgeType: 'eps',
+          text: word.length === 0
+            ? 'Início em q0 com palavra vazia (ε). Como q0 não é estado final (F = {q13}), a máquina rejeita ε.'
+            : `Início no estado inicial q0. Próximo símbolo na fita: "${word[0]}".`
         });
 
-        function updatePresentationUI() {
-            slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
-            document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentIndex));
-            document.querySelectorAll('.drawer-item').forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+        for (let i = 0; i < word.length; i++) {
+          const sym = word[i];
+          const nextSymNodes = new Set();
+          const symEdges = new Set();
 
-            document.getElementById('slide-counter').textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-            document.getElementById('footer-slide-title').textContent = slides[currentIndex].dataset.title;
-            document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+          for (const st of activeStates) {
+            const bySym = (nfaSymTransitions[st] && nfaSymTransitions[st][sym]) || [];
+            for (const tr of bySym) {
+              nextSymNodes.add(tr.to);
+              symEdges.add(tr.edge);
+            }
+          }
 
-            document.getElementById('btn-prev').disabled = currentIndex === 0;
-            document.getElementById('btn-next').disabled = currentIndex === slides.length - 1;
+          const symArr = sortStates(nextSymNodes);
 
-            if (currentIndex === 6) animateMetrics();
+          // Dead-end check (no transitions for symbol)
+          if (symArr.length === 0) {
+            steps.push({
+              tapeIdx: i + 1,
+              rem: remLabel(i + 1),
+              activeNodes: [],
+              activeEdges: [],
+              edgeType: 'sym',
+              text: `Leu "${sym}" a partir de {${activeStates.join(', ')}}: nenhuma transição definida para "${sym}" (conjunto vazio ∅). Computação paralisada → PALAVRA REJEITADA!`
+            });
+            return {
+              accepted: false,
+              invalidChar: false,
+              steps
+            };
+          }
+
+          // Step A: Symbol consumption
+          steps.push({
+            tapeIdx: i + 1,
+            rem: remLabel(i + 1),
+            activeNodes: symArr,
+            activeEdges: Array.from(symEdges),
+            edgeType: 'sym',
+            text: `Leu "${sym}": transita para {${symArr.join(', ')}}.`
+          });
+
+          // Step B: Epsilon closure expansion (if any ε-transitions exist from symArr)
+          const closure = computeEpsClosure(symArr);
+          const hasNewEps = closure.edges.length > 0;
+          const isFinalSymbol = (i === word.length - 1);
+
+          if (hasNewEps) {
+            const reachesFinal = isFinalSymbol && closure.states.includes('q13');
+            steps.push({
+              tapeIdx: i + 1,
+              rem: remLabel(i + 1),
+              activeNodes: closure.states,
+              activeEdges: closure.edges,
+              edgeType: 'eps',
+              text: isFinalSymbol
+                ? (reachesFinal
+                    ? `Fecho-ε expandido para {${closure.states.join(', ')}}. Fita vazia (ε) e q13 ∈ F → PALAVRA ACEITA!`
+                    : `Fecho-ε expandido para {${closure.states.join(', ')}}. A fita terminou (ε), mas o estado final q13 não foi alcançado → PALAVRA REJEITADA!`)
+                : `Fecho-ε expandido: estados ativos agora são {${closure.states.join(', ')}}. Próximo símbolo: "${word[i + 1]}".`
+            });
+          } else if (isFinalSymbol) {
+            // Update last symbol step message with final verdict
+            const reachesFinal = symArr.includes('q13');
+            steps[steps.length - 1].text = reachesFinal
+              ? `Leu "${sym}": alcançou o estado final q13 com a fita totalmente consumida (ε) → PALAVRA ACEITA!`
+              : `Leu "${sym}": parou em {${symArr.join(', ')}} com a fita vazia (ε), sem atingir q13 → PALAVRA REJEITADA!`;
+          }
+
+          activeStates = closure.states;
         }
 
-        function goToSlide(index) {
-            if (index < 0 || index >= slides.length) return;
-            currentIndex = index;
-            updatePresentationUI();
+        const accepted = activeStates.includes('q13');
+        return { accepted, invalidChar: false, steps };
+      }
+
+      let currentSimWord = 'aaab';
+      let currentSimData = buildDynamicTrace(currentSimWord);
+      let currentSimIdx = 0;
+
+      const simCustomInput = document.getElementById('simCustomInput');
+      const tapeContainer = document.getElementById('simTapeCells');
+      const narrationBox = document.getElementById('simNarrationBox');
+      const stepBadge = document.getElementById('simStepBadge');
+      const narrationText = document.getElementById('simNarrationText');
+      const derivationLog = document.getElementById('simDerivationLog');
+
+      function setSimulatorWord(rawWord) {
+        const cleaned = rawWord.trim();
+        document.querySelectorAll('.sim-word-choice').forEach(b => {
+          b.classList.toggle('active', b.dataset.word === cleaned);
+        });
+
+        if (!/^[ab]*$/.test(cleaned)) {
+          currentSimWord = cleaned;
+          currentSimIdx = 0;
+          currentSimData = {
+            accepted: false,
+            invalidChar: true,
+            steps: [{
+              tapeIdx: 0,
+              rem: cleaned,
+              activeNodes: ['q0'],
+              activeEdges: [],
+              edgeType: 'eps',
+              text: `Erro léxico: a palavra "${cleaned}" contém símbolos que não pertencem ao alfabeto Σ = {a, b}.`
+            }]
+          };
+          renderSimulator();
+          return;
         }
 
-        function nextSlide() { goToSlide(currentIndex + 1); }
-        function prevSlide() { goToSlide(currentIndex - 1); }
+        currentSimWord = cleaned;
+        currentSimData = buildDynamicTrace(currentSimWord);
+        currentSimIdx = 0;
+        renderSimulator();
+      }
 
-        function toggleDrawer() {
-            const drawer = document.getElementById('drawer-overlay');
-            drawer.style.display = drawer.style.display === 'flex' ? 'none' : 'flex';
+      function loadCustomSimWord() {
+        setSimulatorWord(simCustomInput.value);
+      }
+
+      function renderSimulator() {
+        const simData = currentSimData;
+        const step = simData.steps[currentSimIdx];
+        const isLast = currentSimIdx === simData.steps.length - 1;
+
+        // 1. Render Tape
+        tapeContainer.innerHTML = '';
+        for (let i = 0; i < currentSimWord.length; i++) {
+          const cell = document.createElement('div');
+          cell.className = 'tape-cell';
+          if (i < step.tapeIdx) cell.classList.add('done');
+          else if (i === step.tapeIdx) cell.classList.add('head');
+          cell.textContent = currentSimWord[i];
+          tapeContainer.appendChild(cell);
         }
+        const eofCell = document.createElement('div');
+        eofCell.className = 'tape-cell' + (step.tapeIdx === currentSimWord.length ? ' head' : '');
+        eofCell.textContent = 'ε';
+        tapeContainer.appendChild(eofCell);
 
-        function toggleFullScreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {});
+        // 2. Highlight SVG Nodes
+        document.querySelectorAll('#simSvg .sim-node').forEach(node => {
+          const id = node.id.replace('snode-', '');
+          node.classList.remove('active', 'final-hit');
+          if (step.activeNodes.includes(id)) {
+            if (isLast && id === 'q13') node.classList.add('final-hit');
+            else node.classList.add('active');
+          }
+        });
+
+        // 3. Highlight SVG Edges
+        const hasEdgeHighlight = step.activeEdges.length > 0;
+        document.querySelectorAll('#simSvg .sim-edge').forEach(edge => {
+          edge.classList.remove('highlight', 'highlight-sym', 'dimmed');
+          if (hasEdgeHighlight) {
+            if (step.activeEdges.includes(edge.id)) {
+              edge.classList.add(step.edgeType === 'sym' ? 'highlight-sym' : 'highlight');
             } else {
-                document.exitFullscreen().catch(() => {});
+              edge.classList.add('dimmed');
             }
-        }
-
-        // Navegação por Teclado
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
-            if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
-            if (e.key.toLowerCase() === 'm') toggleDrawer();
-            if (e.key.toLowerCase() === 'f') toggleFullScreen();
+          }
         });
 
-        // Swipe Touch para Mobile
-        let touchStartX = 0;
-        document.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX);
-        document.addEventListener('touchend', e => {
-            const diff = touchStartX - e.changedTouches[0].screenX;
-            if (Math.abs(diff) > 55) diff > 0 ? nextSlide() : prevSlide();
+        // 4. Update Narration Box
+        narrationBox.classList.remove('accepted', 'rejected');
+        if (isLast) {
+          narrationBox.classList.add(simData.accepted ? 'accepted' : 'rejected');
+          stepBadge.style.color = simData.accepted ? 'var(--emerald-primary)' : 'var(--rose-primary)';
+          if (simData.invalidChar) {
+            stepBadge.textContent = 'SÍMBOLO INVÁLIDO ∉ Σ*';
+          } else {
+            stepBadge.textContent = simData.accepted
+              ? `Passo ${currentSimIdx} • RESULTADO: ACEITA ∈ L(R)`
+              : `Passo ${currentSimIdx} • RESULTADO: REJEITADA ∉ L(R)`;
+          }
+        } else {
+          stepBadge.style.color = 'var(--blue-primary)';
+          stepBadge.textContent = `Passo ${currentSimIdx} de ${simData.steps.length - 1}`;
+        }
+        narrationText.textContent = step.text;
+
+        // 5. Update Formal Trace Log
+        const lines = simData.steps.slice(0, currentSimIdx + 1).map((s, idx) => {
+          const stStr = s.activeNodes.length > 0 ? `{${s.activeNodes.join(', ')}}` : '∅';
+          const op = idx === 0 ? '  ' : '⊢ ';
+          return `${op}[${stStr}, ${s.rem}]`;
         });
+        derivationLog.innerHTML = lines.join('<br/>');
+        derivationLog.scrollTop = derivationLog.scrollHeight;
 
-        // SLIDE 2: Dados Antes vs Depois
-        const compareData = {
-            depois: [
-                { icon: '⚡', title: 'Check-in Digital Centralizado', desc: 'Cadastro único na recepção com validação de CPF, máscaras automáticas e distribuição imediata para cada setor.', accent: 'gold-accent' },
-                { icon: '📡', title: 'Rastreamento a Cada 1 Segundos', desc: 'Cada profissional marca a conclusão no seu painel e a recepção acompanha o progresso global quase instantaneamente.', accent: 'imperial-accent' },
-                { icon: '📑', title: 'ASO & e-Social Automatizados', desc: 'Puxa riscos PGR da função/empresa, códigos e-Social, datas individuais de exames e imprime tudo pronto em A4.', accent: 'gold-accent' }
-            ],
-            antes: [
-                { icon: '📝', title: 'Digitação Repetitiva', desc: 'Dados do colaborador e da empresa reescritos manualmente em múltiplas fichas, prontuários e modelos de ASO.', accent: 'imperial-accent' },
-                { icon: '⏳', title: 'Baixa Visibilidade da Fila', desc: 'Dificuldade para saber em tempo real quais exames o paciente já concluiu ou onde está aguardando atendimento.', accent: 'gold-accent' },
-                { icon: '⚠️', title: 'Risco de Divergência Cadastral', desc: 'Riscos ocupacionais, NRs e códigos e-Social conferidos manualmente a cada emissão, aumentando o tempo de espera.', accent: 'imperial-accent' }
-            ]
-        };
+        document.getElementById('btnSimPrev').disabled = (currentSimIdx === 0);
+        document.getElementById('btnSimNext').disabled = isLast;
+      }
 
-        function switchCompareTab(mode, btn) {
-            document.querySelectorAll('.tab-option').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            const container = document.getElementById('compare-content');
-            container.innerHTML = compareData[mode].map(item => `
-                <div class="tech-card ${item.accent}">
-                    <h3><span>${item.icon}</span> ${item.title}</h3>
-                    <p>${item.desc}</p>
-                </div>
-            `).join('');
+      document.getElementById('btnSimLoadCustom').addEventListener('click', loadCustomSimWord);
+
+      document.getElementById('btnSimNext').addEventListener('click', () => {
+        if (currentSimIdx < currentSimData.steps.length - 1) {
+          currentSimIdx++;
+          renderSimulator();
         }
-        switchCompareTab('depois');
+      });
 
-        // SLIDE 3: Inspetor de Arquitetura
-        const archDetails = [
-            { title: 'CAMADA 01 // FRONTEND & INTERFACE RESPONSIVA', code: '• HTML5 Semântico + CSS Variables (Suporte nativo a Light/Dark Mode)\n• Layout adaptável para Desktops de recepção, Tablets e Smartphones\n• Máscaras inteligentes de entrada (CPF com dígito verificador, Telefone e Datas BR)' },
-            { title: 'CAMADA 02 // CONTROLE DE ACESSO & GATEKEEPER', code: '• Autenticação por sessão e roteamento automático por setor (monad_setor)\n• Bloqueio de acesso cruzado entre perfis (Recepção, Setores, Geral e Admin)\n• Exclusão e edição avançada restritas exclusivamente ao Painel Administrativo' },
-            { title: 'CAMADA 03 // PERSISTÊNCIA & SINCRONIZAÇÃO SUPABASE (1s)', code: '• Banco PostgreSQL estruturado (atendimentos, empresas_base, funcoes_base, esocial_exames)\n• Polling silencioso de alta frequência (a cada 1 segundos) sem perda de foco ou digitação\n• Fila de chamadas em tempo real (tabela chamadas) integrada ao painel da recepção' },
-            { title: 'CAMADA 04 // MOTOR DE IMPRESSÃO DOCUMENTAL A4', code: '• Media Queries @media print calibradas em milímetros (210mm × 297mm)\n• Emissão simultânea: ASO (1ª e 2ª Via), Prontuário Médico e Avaliação Psicossocial\n• Suporte a datas individuais por exame e gravação de exames extras no atendimento' }
-        ];
-
-        function inspectArch(idx, el) {
-            document.querySelectorAll('.arch-node').forEach(n => n.classList.remove('selected'));
-            if (el) el.classList.add('selected');
-            const d = archDetails[idx];
-            document.getElementById('arch-inspector').innerHTML = `
-                <div style="color: var(--gold-light); font-weight: 700; font-size: 13px; margin-bottom: 8px;">${d.title}</div>
-                <pre style="white-space: pre-wrap; font-size: 13px; color: #e2e8f0; line-height: 1.6;">${d.code}</pre>
-            `;
+      document.getElementById('btnSimPrev').addEventListener('click', () => {
+        if (currentSimIdx > 0) {
+          currentSimIdx--;
+          renderSimulator();
         }
-        inspectArch(0);
+      });
 
-        // SLIDE 4: Explorador ASO
-        const asoFeatures = [
-            {
-                title: 'Vínculo Estrito Empresa × Função (PGR)',
-                badge: 'Integridade de Dados',
-                desc: 'Ao selecionar o colaborador, o sistema cruza a empresa e a função na tabela <code>funcoes_base</code>, preenchendo automaticamente os 6 grupos de riscos ocupacionais (Físico, Químico, Biológico, Ergonômico, Acidente e Psicossocial) e as NRs aplicáveis.',
-                highlights: ['Evita mistura de riscos entre empresas diferentes com funções homônimas', 'Permite adicionar ou ajustar NRs (Apto / Inapto) diretamente no modal']
-            },
-            {
-                title: 'Datas Individuais & Exames Extras',
-                badge: 'Flexibilidade Operacional',
-                desc: 'Quando um exame complementar é realizado em data distinta do exame clínico, o operador pode ajustar a data de cada exame individualmente e incluir exames extras diretamente no modal.',
-                highlights: ['Gravação automática na coluna exames_extras do banco de dados', 'Sincronizado com o Painel Admin e a Visão Geral']
-            },
-            {
-                title: 'Mapeamento Automático de Códigos e-Social',
-                badge: 'Conformidade Tabela 27',
-                desc: 'Cada exame registrado no check-in (Clínico, Raio-X, Laboratório, Audiometria e Avaliação Psicossocial) é pareado automaticamente com seu respectivo código oficial na tabela <code>esocial_exames</code>.',
-                highlights: ['Seleção assistida caso algum exame precise de ajuste manual', 'Exibição limpa em duas colunas no corpo do ASO']
-            },
-            {
-                title: 'Pacote Completo de Impressão A4',
-                badge: 'Pronto para Assinatura',
-                desc: 'Com um único clique em "Salvar e Imprimir Documentos", o sistema formata e pagina automaticamente todos os documentos necessários para o atendimento.',
-                highlights: ['ASO 1ª Via (Empresa) + ASO 2ª Via (Colaborador)', 'Prontuário Médico Completo + Avaliação Psicossocial (Paciente e Parecer Médico)']
-            }
-        ];
+      document.getElementById('btnSimReset').addEventListener('click', () => {
+        currentSimIdx = 0;
+        renderSimulator();
+      });
 
-        function selectAsoFeature(idx, btn) {
-            document.querySelectorAll('.aso-menu-btn').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            const f = asoFeatures[idx];
-            document.getElementById('aso-preview').innerHTML = `
-                <span class="kicker" style="margin-bottom: 10px;">${f.badge}</span>
-                <h3 style="font-size: 20px; color: #fff; margin-bottom: 12px;">${f.title}</h3>
-                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">${f.desc}</p>
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                    ${f.highlights.map(h => `<div style="font-size: 13px; color: var(--gold-light); background: rgba(212,175,55,0.08); padding: 8px 12px; border-radius: 6px; border-left: 3px solid var(--gold);">✓ ${h}</div>`).join('')}
-                </div>
-            `;
-        }
-        selectAsoFeature(0);
+      document.querySelectorAll('.sim-word-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simCustomInput.value = btn.dataset.word;
+          setSimulatorWord(btn.dataset.word);
+        });
+      });
 
-        // SLIDE 5: Perfis RBAC
-        const roleData = {
-            recepcao: [
-                { title: 'Check-in & Agendamento (index.html)', desc: 'Cadastro rápido de colaboradores, seleção de exames por categoria (Clínico, RX, Lab, Fono, Médico, Psicossocial), validação de CPF e recepção de avisos de chamada.' },
-                { title: 'Reimpressão & Agendados (reimpressao.html)', desc: 'Consulta rápida de fichas emitidas e gestão de colaboradores agendados para datas futuras com atualização a cada 1 segundos.' }
-            ],
-            setores: [
-                { title: 'Painel Técnico Dedicado (setor.html)', desc: 'Visualização filtrada exclusivamente para os pacientes do setor logado (Clínico, Raio-X, Fono ou Laboratório) com RG, Função e Data de Nascimento.' },
-                { title: 'Recursos Específicos por Área', desc: 'Laboratório conta com campo de observação de coleta e Relação de Envio' }
-            ],
-            gestao: [
-                { title: 'Visão Geral Global (checkin.html)', desc: 'Acompanhamento consolidado de todos os setores a cada 1 segundos, com filtro por aba e status global (Em Atendimento / Concluído).' },
-                { title: 'Gerador de ASO & Base de Dados', desc: 'Emissão de ASO, Prontuário e Avaliação Psicossocial (documentos.html) e manutenção de empresas, funções e exames (cadastros.html).' }
-            ],
-            admin: [
-                { title: 'Supervisão Total (admin.html)', desc: 'Acesso irrestrito a todo o histórico por Nome, CPF, Empresa ou Data de Cadastro, com edição completa de registros, exclusões e exames extras.' },
-                { title: 'Aba Financeira • Em Planejamento (financeiro.html)', desc: 'Módulo exclusivo do Admin para faturamento por empresa e período, precificação individualizada de exames e exportação direta em planilha Excel (.xlsx).' }
-            ]
-        };
-
-        function selectRole(role, btn) {
-            document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            document.getElementById('role-details').innerHTML = roleData[role].map((card, i) => `
-                <div class="tech-card ${i === 0 ? 'gold-accent' : 'imperial-accent'}">
-                    <h3>${card.title}</h3>
-                    <p>${card.desc}</p>
-                </div>
-            `).join('');
-        }
-        selectRole('recepcao');
-
-        // SLIDE 7: Animação de Contadores
-        function animateMetrics() {
-            document.querySelectorAll('.metric-value').forEach(el => {
-                const target = parseInt(el.dataset.target, 10);
-                const suffix = el.dataset.suffix || '';
-                let current = 0;
-                const step = Math.max(1, Math.ceil(target / 30));
-                const timer = setInterval(() => {
-                    current += step;
-                    if (current >= target) {
-                        current = target;
-                        clearInterval(timer);
-                    }
-                    el.textContent = current + suffix;
-                }, 25);
-            });
-            document.querySelectorAll('.metric-bar-fill').forEach(bar => {
-                bar.style.width = '0%';
-                setTimeout(() => bar.style.width = bar.dataset.width, 80);
-            });
-        }
-
-        // SLIDE 8: Destaque visual nos cards de proposta
-        function selectPricingPlan(card) {
-            document.querySelectorAll('.pricing-card').forEach(c => c.classList.remove('featured'));
-            card.classList.add('featured');
-        }
-    </script>
+      // Init
+      setBuilderStep(1);
+      renderSimulator();
+    })();
+  </script>
 </body>
 </html>
