@@ -214,11 +214,11 @@
       <!-- ===================================================================
            SLIDE 1: CAPA ACADÊMICA
       ==================================================================== -->
-      <section class="slide-panel active flex-1 flex-col justify-between p-6 sm:p-10 bg-gradient-to-br from-white via-slate-50 to-blue-50/50" data-slide="1">
-        <!-- Institutional Header -->
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <section class="slide-panel active flex-1 flex-col justify-between p-6 sm:p-10 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white" data-slide="1">
+        <!-- Institutional Header & Metadata Chips -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
           <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-b from-blue-950 to-blue-800 text-amber-300 flex flex-col items-center justify-center shadow-lg border-2 border-amber-400 shrink-0">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-b from-indigo-950 to-slate-900 text-amber-300 flex flex-col items-center justify-center shadow-lg border-2 border-amber-400/80 shrink-0">
               <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
                 <path d="M7 29H33M11 29V17M20 29V17M29 29V17M6 17L20 8L34 17H6Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="20" cy="13" r="1.8" fill="currentColor"/>
@@ -226,88 +226,135 @@
               <span class="text-[9px] font-extrabold tracking-widest text-white mt-0.5">UFOPA</span>
             </div>
             <div>
-              <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-blue-950">Universidade Federal do Oeste do Pará &mdash; Campus Oriximiná</p>
-              <p class="text-xs sm:text-sm font-semibold text-slate-600">Instituto de Engenharia e Geociências (IEG) &bull; Programa de Computação</p>
-              <p class="text-xs text-slate-500 mt-0.5">
-                Disciplina: <strong class="text-slate-800">Linguagens Formais e Autômatos</strong> &bull; Docente: <strong class="text-slate-800">Prof. Éfren L. Souza</strong>
+              <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300">Universidade Federal do Oeste do Pará &mdash; Campus Oriximiná</p>
+              <p class="text-xs sm:text-sm font-semibold text-slate-200">Instituto de Engenharia e Geociências (IEG) &bull; Computação</p>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Linguagens Formais e Autômatos &bull; Docente: <strong class="text-slate-200">Prof. Éfren L. Souza</strong>
               </p>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <span class="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/40 text-xs font-extrabold uppercase tracking-wider">
               Avaliação III
             </span>
-            <span class="px-3.5 py-1.5 rounded-full bg-blue-900 text-white text-xs font-extrabold uppercase tracking-wider shadow">
+            <span class="px-3.5 py-1.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 text-xs font-extrabold uppercase tracking-wider">
               Equipe 8
+            </span>
+            <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 font-mono-code text-xs font-bold">
+              F = {q₆} &bull; w = ε
             </span>
           </div>
         </div>
 
-        <!-- Hero Title + Target Language + Simultaneous Translation Banner -->
-        <div class="my-auto py-4 space-y-5">
-          <div>
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200 text-xs font-bold mb-2.5">
-              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-              Projeto, Construção e Simulação de Autômato com Pilha Determinístico (DPDA)
-            </span>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Autômato com Pilha (PDA) para <span class="font-mono-code text-blue-700">L = {(ab)<sup>n</sup> c<sup>m</sup> d<sup>m</sup> c<sup>n</sup> : n ≥ 0, m &gt; 0}</span>
-            </h1>
+        <!-- Prominent Title & Formal Language Card + Structured Summary Grid -->
+        <div class="my-auto py-5 space-y-6">
+          <div class="p-6 sm:p-7 rounded-3xl bg-slate-900/90 border border-slate-700/90 shadow-2xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div class="space-y-2.5 max-w-3xl">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/30 text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Autômato com Pilha Determinístico (DPDA)
+              </span>
+              <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                Autômato com Pilha (PDA) para a Linguagem Formal
+              </h1>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Projeto, construção em 5 etapas, prova por derivação <span class="font-mono-code text-amber-300 font-bold">[qᵢ, w, α] ⊢ [qⱼ, v, β]</span>, análise de rejeição e simulação interativa.
+              </p>
+            </div>
+
+            <div class="px-5 py-4 rounded-2xl bg-slate-950 border-2 border-amber-400/70 shadow-inner text-center lg:text-right shrink-0">
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-300 block mb-1">Linguagem Alvo</span>
+              <div class="font-mono-code text-xl sm:text-2xl font-extrabold text-emerald-300 whitespace-nowrap">
+                L = {(ab)<sup>n</sup> c<sup>m</sup> d<sup>m</sup> c<sup>n</sup> : n ≥ 0, m &gt; 0}
+              </div>
+              <span class="font-mono-code text-xs text-slate-400 block mt-1">
+                Σ = {a, b, c, d} &bull; Γ = {A, C, Z}
+              </span>
+            </div>
           </div>
 
-          <!-- Unified Concept + Practice Card -->
-          <div class="rounded-2xl bg-slate-900 text-white shadow-xl border border-slate-700 overflow-hidden">
-            <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-              <div class="lg:col-span-7 space-y-2.5">
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
-                  Tradução Simultânea: Conceito Formal + Na Prática
-                </div>
-                <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-                  Para reconhecer uma linguagem livre de contexto com <strong>duas camadas aninhadas</strong> (<span class="font-mono-code text-teal-300 font-bold">(ab)ⁿ ... cⁿ</span> por fora e <span class="font-mono-code text-indigo-300 font-bold">cᵐ dᵐ</span> por dentro), projetamos um <strong>Autômato com Pilha (PDA)</strong> que funciona como um <strong>verificador com um tubo vertical de fichas coloridas (LIFO)</strong>:
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
-                  <div class="p-3 rounded-xl bg-slate-800/90 border border-slate-700">
-                    <strong class="text-teal-300 block mb-0.5">Na Prática (Intuição):</strong>
-                    Cada par <span class="font-mono-code font-bold">"ab"</span> guarda uma ficha verde <span class="font-mono-code font-bold text-teal-300">A</span>; cada <span class="font-mono-code font-bold">"c"</span> do miolo guarda uma ficha azul <span class="font-mono-code font-bold text-indigo-300">C</span>. Depois, os <span class="font-mono-code font-bold">"d"</span> e os <span class="font-mono-code font-bold">"c"</span> finais retiram tudo na ordem exata até sobrar só o fundo <span class="font-mono-code font-bold text-amber-300">Z</span>.
-                  </div>
-                  <div class="p-3 rounded-xl bg-slate-800/90 border border-slate-700">
-                    <strong class="text-blue-300 block mb-0.5">Formalmente (Notação da Disciplina):</strong>
-                    Sêxtupla <span class="font-mono-code font-bold">M = (Q, Σ, Γ, δ, q₀, F)</span> com <strong>7 estados</strong>, <strong>11 transições</strong>, marcador de fundo <span class="font-mono-code font-bold text-amber-300">Z</span>, empilhamento único (<span class="font-mono-code">|γ| ≤ 1</span>) e aceitação por estado final <span class="font-mono-code font-bold text-emerald-300">F = {q₆}</span> com fita vazia (<span class="font-mono-code">w = ε</span>).
-                  </div>
+          <!-- Two-Column Balanced Content: Key Pillars + Navigation Cards -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <!-- Left 5 Cols: Key Architectural & Intuition Pillars -->
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+              <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono-code font-extrabold text-sm flex items-center justify-center shrink-0">
+                  Z
+                </span>
+                <div>
+                  <h2 class="text-sm font-extrabold text-white">Pilha LIFO com Marcador Z e Empilhamento Único</h2>
+                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                    O tubo de fichas (topo à esquerda em <span class="font-mono-code text-amber-300">α</span>) guarda <span class="font-mono-code text-emerald-300 font-bold">A</span> por par <span class="font-mono-code">ab</span> e <span class="font-mono-code text-indigo-300 font-bold">C</span> por <span class="font-mono-code">c</span> interno, usando transições <span class="font-mono-code text-amber-300">entrada, topo; novo_topo</span> e aceitando em <span class="font-mono-code text-emerald-300 font-bold">q₆</span> com <span class="font-mono-code text-amber-300 font-bold">w = ε</span>.
+                  </p>
                 </div>
               </div>
 
-              <!-- Quick 4-Part Agenda -->
-              <div class="lg:col-span-5 grid grid-cols-2 gap-2.5 text-xs">
-                <button onclick="goToSlide(3)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition-all">
-                  <span class="font-mono-code font-extrabold text-blue-400 block">Item (a) &bull; Slide 3</span>
-                  <strong class="text-white text-sm block mt-0.5">Descrição de L</strong>
-                  <span class="text-slate-400 text-[11px]">Anatomia dos 4 blocos + Validador ao vivo</span>
-                </button>
-                <button onclick="goToSlide(4)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition-all">
-                  <span class="font-mono-code font-extrabold text-amber-400 block">Item (b) &bull; Slides 4–5</span>
-                  <strong class="text-white text-sm block mt-0.5">Construção &amp; PDA</strong>
-                  <span class="text-slate-400 text-[11px]">Engenharia em 5 etapas + Sêxtupla formal</span>
-                </button>
-                <button onclick="goToSlide(6)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition-all">
-                  <span class="font-mono-code font-extrabold text-emerald-400 block">Item (c) &bull; Slide 6</span>
-                  <strong class="text-white text-sm block mt-0.5">Palavra Aceita</strong>
-                  <span class="text-slate-400 text-[11px]">Derivação ⊢ de w = abccddc e w = cd</span>
-                </button>
-                <button onclick="goToSlide(7)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left transition-all">
-                  <span class="font-mono-code font-extrabold text-rose-400 block">Item (d) &bull; Slides 7–8</span>
-                  <strong class="text-white text-sm block mt-0.5">Rejeição &amp; Simulador</strong>
-                  <span class="text-slate-400 text-[11px]">3 cenários de falha + Laboratório livre</span>
-                </button>
+              <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-start gap-3.5">
+                <span class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-400/40 text-indigo-300 font-mono-code font-extrabold text-sm flex items-center justify-center shrink-0">
+                  7q
+                </span>
+                <div>
+                  <h2 class="text-sm font-extrabold text-white">7 Estados, 11 Transições e Simulação Completa</h2>
+                  <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                    Verifica o núcleo obrigatório <span class="font-mono-code text-indigo-300 font-bold">cᵐdᵐ</span> (<span class="font-mono-code">m &gt; 0</span>) e a simetria externa <span class="font-mono-code text-emerald-300 font-bold">(ab)ⁿ...cⁿ</span> (<span class="font-mono-code">n ≥ 0</span>), com rastreamentos de aceitação, rejeição e simulador ao vivo.
+                  </p>
+                </div>
               </div>
+            </div>
+
+            <!-- Right 7 Cols: 4-Part Evaluation Agenda Grid -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <button onclick="goToSlide(3)" class="p-4 rounded-2xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 hover:border-indigo-400/60 text-left transition-all flex flex-col justify-between group">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code font-extrabold text-xs px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300">Item (a) &bull; Slide 3</span>
+                  <span class="text-slate-500 group-hover:text-indigo-300 text-xs font-bold">→</span>
+                </div>
+                <div class="mt-2">
+                  <strong class="text-white text-base block">Descrição da Linguagem L</strong>
+                  <span class="text-slate-400 text-xs block mt-0.5">Decomposição em 4 blocos, casos limite e validador ao vivo.</span>
+                </div>
+              </button>
+
+              <button onclick="goToSlide(4)" class="p-4 rounded-2xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-400/60 text-left transition-all flex flex-col justify-between group">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code font-extrabold text-xs px-2.5 py-0.5 rounded-md bg-amber-400/15 text-amber-300">Item (b) &bull; Slides 4–5</span>
+                  <span class="text-slate-500 group-hover:text-amber-300 text-xs font-bold">→</span>
+                </div>
+                <div class="mt-2">
+                  <strong class="text-white text-base block">Construção &amp; PDA Formal</strong>
+                  <span class="text-slate-400 text-xs block mt-0.5">Engenharia incremental em 5 etapas, sêxtupla e tabela de δ.</span>
+                </div>
+              </button>
+
+              <button onclick="goToSlide(6)" class="p-4 rounded-2xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 hover:border-emerald-400/60 text-left transition-all flex flex-col justify-between group">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code font-extrabold text-xs px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">Item (c) &bull; Slide 6</span>
+                  <span class="text-slate-500 group-hover:text-emerald-300 text-xs font-bold">→</span>
+                </div>
+                <div class="mt-2">
+                  <strong class="text-white text-base block">Palavra Aceita (w ∈ L)</strong>
+                  <span class="text-slate-400 text-xs block mt-0.5">Derivação passo a passo de <span class="font-mono-code text-slate-200">abccddc</span> e <span class="font-mono-code text-slate-200">cd</span>.</span>
+                </div>
+              </button>
+
+              <button onclick="goToSlide(7)" class="p-4 rounded-2xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-400/60 text-left transition-all flex flex-col justify-between group">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code font-extrabold text-xs px-2.5 py-0.5 rounded-md bg-amber-400/15 text-amber-300">Item (d) &bull; Slides 7–8</span>
+                  <span class="text-slate-500 group-hover:text-amber-300 text-xs font-bold">→</span>
+                </div>
+                <div class="mt-2">
+                  <strong class="text-white text-base block">Rejeição &amp; Simulador Livre</strong>
+                  <span class="text-slate-400 text-xs block mt-0.5">3 cenários de falha (<span class="font-mono-code text-slate-200">ababcdc</span>, <span class="font-mono-code text-slate-200">abccdc</span>, <span class="font-mono-code text-slate-200">cdc</span>) + laboratório.</span>
+                </div>
+              </button>
             </div>
           </div>
         </div>
 
-        <footer class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs text-slate-500">
-          <span>Use as setas <strong>← / →</strong> do teclado ou o menu superior para navegar pelos 9 slides.</span>
-          <span class="font-bold text-slate-700">Slide 1 de 9</span>
+        <footer class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3 text-xs text-slate-400">
+          <span>Use as setas <strong class="text-slate-200">← / →</strong> do teclado ou o menu superior para navegar pelos 9 slides.</span>
+          <span class="font-bold text-slate-200">Slide 1 de 9</span>
         </footer>
       </section>
 
