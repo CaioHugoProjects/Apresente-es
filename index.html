@@ -259,7 +259,7 @@
                 Autômato com Pilha (PDA) para a Linguagem Formal
               </h1>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Projeto, construção em 5 etapas, prova por derivação <span class="font-mono-code text-amber-300 font-bold">[qᵢ, w, α] ⊢ [qⱼ, v, β]</span>, análise de rejeição e simulação interativa.
+                Projeto, construção em 5 etapas, prova por derivação <span class="font-mono-code text-amber-300 font-bold">[qᵢ, w, α] ⊢ [qⱼ, v, β]</span>, análise de rejeição e bancada de testes ao vivo.
               </p>
             </div>
 
@@ -295,9 +295,9 @@
                   7q
                 </span>
                 <div>
-                  <h2 class="text-sm font-extrabold text-white">7 Estados, 11 Transições e Simulação Completa</h2>
+                  <h2 class="text-sm font-extrabold text-white">7 Estados, 11 Transições e Testes Ao Vivo</h2>
                   <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                    Verifica o núcleo obrigatório <span class="font-mono-code text-indigo-300 font-bold">cᵐdᵐ</span> (<span class="font-mono-code">m &gt; 0</span>) e a simetria externa <span class="font-mono-code text-emerald-300 font-bold">(ab)ⁿ...cⁿ</span> (<span class="font-mono-code">n ≥ 0</span>), com rastreamentos de aceitação, rejeição e simulador ao vivo.
+                    Verifica o núcleo obrigatório <span class="font-mono-code text-indigo-300 font-bold">cᵐdᵐ</span> (<span class="font-mono-code">m &gt; 0</span>) e a simetria externa <span class="font-mono-code text-emerald-300 font-bold">(ab)ⁿ...cⁿ</span> (<span class="font-mono-code">n ≥ 0</span>), com bancada interativa para testar palavras aceitas, rejeitadas ou livres.
                   </p>
                 </div>
               </div>
@@ -329,23 +329,23 @@
 
               <button onclick="goToSlide(6)" class="p-4 rounded-2xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 hover:border-emerald-400/60 text-left transition-all flex flex-col justify-between group">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono-code font-extrabold text-xs px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">Item (c) &bull; Slide 6</span>
+                  <span class="font-mono-code font-extrabold text-xs px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">Itens (c) e (d) &bull; Slide 6</span>
                   <span class="text-slate-500 group-hover:text-emerald-300 text-xs font-bold">→</span>
                 </div>
                 <div class="mt-2">
-                  <strong class="text-white text-base block">Palavra Aceita (w ∈ L)</strong>
-                  <span class="text-slate-400 text-xs block mt-0.5">Derivação passo a passo de <span class="font-mono-code text-slate-200">abccddc</span> e <span class="font-mono-code text-slate-200">cd</span>.</span>
+                  <strong class="text-white text-base block">Testes Ao Vivo: Aceitação &amp; Rejeição</strong>
+                  <span class="text-slate-400 text-xs block mt-0.5">Bancada interativa para testar palavras aceitas, rejeitadas ou livres.</span>
                 </div>
               </button>
 
               <button onclick="goToSlide(7)" class="p-4 rounded-2xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-400/60 text-left transition-all flex flex-col justify-between group">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono-code font-extrabold text-xs px-2.5 py-0.5 rounded-md bg-amber-400/15 text-amber-300">Item (d) &bull; Slides 7–8</span>
+                  <span class="font-mono-code font-extrabold text-xs px-2.5 py-0.5 rounded-md bg-amber-400/15 text-amber-300">Conclusão &bull; Slide 7</span>
                   <span class="text-slate-500 group-hover:text-amber-300 text-xs font-bold">→</span>
                 </div>
                 <div class="mt-2">
-                  <strong class="text-white text-base block">Rejeição &amp; Simulador Livre</strong>
-                  <span class="text-slate-400 text-xs block mt-0.5">3 cenários de falha (<span class="font-mono-code text-slate-200">ababcdc</span>, <span class="font-mono-code text-slate-200">abccdc</span>, <span class="font-mono-code text-slate-200">cdc</span>) + laboratório.</span>
+                  <strong class="text-white text-base block">Síntese dos Resultados</strong>
+                  <span class="text-slate-400 text-xs block mt-0.5">Resumo executivo dos itens (a)–(d) e invariante da pilha.</span>
                 </div>
               </button>
             </div>
@@ -353,8 +353,8 @@
         </div>
 
         <footer class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3 text-xs text-slate-400">
-          <span>Use as setas <strong class="text-slate-200">← / →</strong> do teclado ou o menu superior para navegar pelos 9 slides.</span>
-          <span class="font-bold text-slate-200">Slide 1 de 9</span>
+          <span>Use as setas <strong class="text-slate-200">← / →</strong> do teclado ou o menu superior para navegar pelos 7 slides.</span>
+          <span class="font-bold text-slate-200">Slide 1 de 7</span>
         </footer>
       </section>
 
@@ -455,7 +455,7 @@
 
         <footer class="flex items-center justify-between border-t border-slate-200 pt-2.5 text-xs text-slate-500">
           <span>A pilha transforma um problema impossível para máquinas sem memória em um processo linear e exato.</span>
-          <span class="font-bold text-slate-700">Slide 2 de 9</span>
+          <span class="font-bold text-slate-700">Slide 2 de 7</span>
         </footer>
       </section>
 
@@ -601,7 +601,7 @@
 
         <footer class="flex items-center justify-between border-t border-slate-200 pt-2.5 text-xs text-slate-500">
           <span>Item (a): Comprimento mínimo |w| = 3n + 2m ≥ 2 (atingido em w = cd).</span>
-          <span class="font-bold text-slate-700">Slide 3 de 9</span>
+          <span class="font-bold text-slate-700">Slide 3 de 7</span>
         </footer>
       </section>
 
@@ -743,7 +743,7 @@
             </svg>
           </div>
 
-          <!-- Right 5 Cols: Unified Bilingual Construction Cards ("O que a máquina pensa" + "Definição Formal e Invariante") -->
+          <!-- Right 5 Cols: Unified Construction Cards ("O que a máquina pensa" + "Definição Formal e Invariante") -->
           <div class="lg:col-span-5 flex flex-col justify-between gap-2.5" id="build-cards">
             <!-- Populated by JS -->
           </div>
@@ -751,7 +751,7 @@
 
         <footer class="flex items-center justify-between border-t border-slate-200 pt-2.5 text-xs text-slate-500">
           <span>Cada etapa adiciona exatamente os estados e arcos necessários, mantendo o determinismo do PDA.</span>
-          <span class="font-bold text-slate-700">Slide 4 de 9</span>
+          <span class="font-bold text-slate-700">Slide 4 de 7</span>
         </footer>
       </section>
 
@@ -864,135 +864,150 @@
 
         <footer class="flex items-center justify-between border-t border-slate-200 pt-2.5 text-xs text-slate-500">
           <span>Clique em qualquer regra da tabela ou arco no diagrama para sincronizar o destaque visual.</span>
-          <span class="font-bold text-slate-700">Slide 5 de 9</span>
+          <span class="font-bold text-slate-700">Slide 5 de 7</span>
         </footer>
       </section>
+
       <!-- ===================================================================
-           SLIDE 8: LABORATÓRIO INTERATIVO AO VIVO
+           SLIDE 6: ITENS (c) E (d) — TESTES AO VIVO: ACEITAÇÃO E REJEIÇÃO
       ==================================================================== -->
-      <section class="slide-panel flex-1 flex-col justify-between p-5 sm:p-7 bg-slate-50" data-slide="8">
+      <section class="slide-panel flex-1 flex-col justify-between p-5 sm:p-7 bg-slate-50" data-slide="6">
         <header class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Laboratório Interativo Ao Vivo &bull; Equipe 8</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Simulador Completo do Autômato com Pilha</h2>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Itens (c) e (d) da Avaliação III &bull; Bancada Interativa Ao Vivo</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Testes Ao Vivo: Aceitação e Rejeição (<span id="s6-title-word" class="font-mono-code text-blue-700">w = abccddc</span>)
+            </h2>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
+            <!-- Custom Word Input -->
             <div class="flex items-center bg-white border border-slate-300 rounded-xl px-3 py-1.5 shadow-sm">
               <span class="font-mono-code text-xs font-bold text-slate-400 mr-1.5">w =</span>
-              <input id="sim-word-input" type="text" value="abccddc" placeholder="Digite w ∈ {a,b,c,d}*"
+              <input id="s6-word-input" type="text" value="abccddc" placeholder="Digite w (vazio = ε)"
                 class="w-36 sm:w-44 font-mono-code text-sm font-bold text-slate-900 focus:outline-none"
-                onkeydown="if(event.key==='Enter') runLiveSimulator();" />
-              <button onclick="runLiveSimulator()" class="ml-1.5 px-3 py-1 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition-colors">
-                Simular
+                onkeydown="if(event.key==='Enter') runSlide6Simulator(true);" />
+              <button onclick="runSlide6Simulator(true)" class="ml-1.5 px-3 py-1 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition-colors">
+                Testar
               </button>
             </div>
 
+            <!-- Playback Controls -->
             <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1 shadow-sm">
-              <button onclick="simReset()" class="px-2.5 py-1 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700">⏮ Início</button>
-              <button onclick="simPrev()" class="px-2.5 py-1 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700">◀ Anterior</button>
-              <button onclick="simNext()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Passo ▶</button>
-              <button id="sim-auto-btn" onclick="simToggleAuto()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">▶ Auto</button>
+              <button onclick="s6Reset()" title="Voltar ao início" class="px-2.5 py-1 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700">⏮ Início</button>
+              <button onclick="s6Prev()" title="Passo anterior" class="px-2.5 py-1 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700">◀ Anterior</button>
+              <button onclick="s6Next()" title="Próximo passo" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Passo ▶</button>
+              <button onclick="s6JumpEnd()" title="Ir direto ao veredito final" class="px-2.5 py-1 rounded-lg hover:bg-slate-100 text-xs font-bold text-slate-700">⏭ Fim</button>
+              <button id="s6-auto-btn" onclick="s6ToggleAuto()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">▶ Auto</button>
             </div>
           </div>
         </header>
 
-        <div class="flex flex-wrap items-center gap-1.5 py-1 text-xs">
-          <span class="font-bold text-slate-500 mr-1">Atalhos de teste:</span>
-          <button onclick="loadSimPreset('cd')" class="px-2.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono-code font-bold">cd ✔</button>
-          <button onclick="loadSimPreset('abcdc')" class="px-2.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono-code font-bold">abcdc ✔</button>
-          <button onclick="loadSimPreset('abccddc')" class="px-2.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono-code font-bold">abccddc ✔</button>
-          <button onclick="loadSimPreset('ababcddcc')" class="px-2.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono-code font-bold">ababcddcc ✔</button>
-          <button onclick="loadSimPreset('ababcdc')" class="px-2.5 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-mono-code font-bold">ababcdc ✖</button>
-          <button onclick="loadSimPreset('abccdc')" class="px-2.5 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-mono-code font-bold">abccdc ✖</button>
-          <button onclick="loadSimPreset('cdc')" class="px-2.5 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-mono-code font-bold">cdc ✖</button>
-          <button onclick="loadSimPreset('')" class="px-2.5 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-mono-code font-bold">ε ✖</button>
+        <!-- Categorized Preset Buttons (Aceitas vs Rejeitadas) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 py-1.5 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-extrabold text-[11px] uppercase">✔ Aceitas (w ∈ L):</span>
+            <button onclick="loadSlide6Preset('cd', true)" class="px-2.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono-code font-bold">cd (n=0,m=1)</button>
+            <button onclick="loadSlide6Preset('abcdc', true)" class="px-2.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono-code font-bold">abcdc (n=1,m=1)</button>
+            <button onclick="loadSlide6Preset('abccddc', true)" class="px-2.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono-code font-bold">abccddc (n=1,m=2)</button>
+            <button onclick="loadSlide6Preset('ababcddcc', true)" class="px-2.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono-code font-bold">ababcddcc (n=2,m=2)</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 font-extrabold text-[11px] uppercase">✖ Rejeitadas (w ∉ L):</span>
+            <button onclick="loadSlide6Preset('ababcdc', true)" class="px-2.5 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-mono-code font-bold">ababcdc (n: 2≠1)</button>
+            <button onclick="loadSlide6Preset('abccdc', true)" class="px-2.5 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-mono-code font-bold">abccdc (m: 2≠1)</button>
+            <button onclick="loadSlide6Preset('cdc', true)" class="px-2.5 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-mono-code font-bold">cdc (w≠ε em q₆)</button>
+            <button onclick="loadSlide6Preset('', true)" class="px-2.5 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-mono-code font-bold">ε (vazia)</button>
+          </div>
         </div>
 
-        <div id="sim-error-banner" class="hidden px-4 py-2 rounded-xl bg-rose-100 border border-rose-300 text-rose-900 text-xs font-bold"></div>
+        <div id="s6-error-banner" class="hidden px-4 py-2 rounded-xl bg-rose-100 border border-rose-300 text-rose-900 text-xs font-bold"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 my-auto flex-1 min-h-0">
+          <!-- Left 7 Cols: Input Tape + Live Interactive SVG Automaton -->
           <div class="lg:col-span-7 flex flex-col justify-between gap-2">
             <div class="p-2 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Fita &amp; Ponteiro:</span>
-              <div id="sim-tape" class="flex items-center gap-1 overflow-x-auto py-0.5 font-mono-code text-sm font-bold"></div>
-              <span id="sim-step-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono-code text-xs font-bold">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Fita &amp; Cabeçote:</span>
+              <div id="s6-tape" class="flex items-center gap-1 overflow-x-auto py-0.5 font-mono-code text-sm font-bold"></div>
+              <span id="s6-step-counter" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono-code text-xs font-bold">
                 Passo 0 / 0
               </span>
             </div>
 
             <div class="rounded-2xl bg-white border border-slate-200 p-2 shadow-sm flex-1 flex items-center justify-center">
-              <svg id="sim-svg-s8" viewBox="0 0 1160 470" class="w-full h-auto max-h-[290px] select-none">
+              <svg id="s6-svg" viewBox="0 0 1160 470" class="w-full h-auto max-h-[290px] select-none">
                 <defs>
-                  <marker id="arr-s8" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <marker id="arr-s6" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                     <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
                   </marker>
-                  <marker id="arr-s8-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <marker id="arr-s6-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                     <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb" />
                   </marker>
                 </defs>
-                <path d="M 24 235 L 74 235" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#arr-s8)" />
-                <g id="s8-tr-t1" class="svg-transition"><path class="arc" d="M 146 235 L 274 235" marker-end="url(#arr-s8)" /><rect class="label-bg" x="170" y="200" width="80" height="26" rx="7" /><text class="label-txt" x="210" y="218" text-anchor="middle">ε, ε; Z</text></g>
-                <g id="s8-tr-t2" class="svg-transition"><path class="arc" d="M 296 201 Q 272 145 296 98" marker-end="url(#arr-s8)" /><rect class="label-bg" x="196" y="136" width="80" height="26" rx="7" /><text class="label-txt" x="236" y="154" text-anchor="middle">a, ε; ε</text></g>
-                <g id="s8-tr-t3" class="svg-transition"><path class="arc" d="M 326 98 Q 352 145 326 201" marker-end="url(#arr-s8)" /><rect class="label-bg" x="348" y="136" width="80" height="26" rx="7" /><text class="label-txt" x="388" y="154" text-anchor="middle">b, ε; A</text></g>
-                <g id="s8-tr-t4" class="svg-transition"><path class="arc" d="M 346 235 L 534 235" marker-end="url(#arr-s8)" /><rect class="label-bg" x="400" y="200" width="80" height="26" rx="7" /><text class="label-txt" x="440" y="218" text-anchor="middle">c, ε; C</text></g>
-                <g id="s8-tr-t5" class="svg-transition"><path class="arc" d="M 552 203 C 530 130, 610 130, 588 203" marker-end="url(#arr-s8)" /><rect class="label-bg" x="530" y="108" width="80" height="26" rx="7" /><text class="label-txt" x="570" y="126" text-anchor="middle">c, ε; C</text></g>
-                <g id="s8-tr-t6" class="svg-transition"><path class="arc" d="M 606 235 L 784 235" marker-end="url(#arr-s8)" /><rect class="label-bg" x="655" y="200" width="80" height="26" rx="7" /><text class="label-txt" x="695" y="218" text-anchor="middle">d, C; ε</text></g>
-                <g id="s8-tr-t7" class="svg-transition"><path class="arc" d="M 802 203 C 780 130, 860 130, 838 203" marker-end="url(#arr-s8)" /><rect class="label-bg" x="780" y="108" width="80" height="26" rx="7" /><text class="label-txt" x="820" y="126" text-anchor="middle">d, C; ε</text></g>
-                <g id="s8-tr-t8" class="svg-transition"><path class="arc" d="M 820 271 L 820 368" marker-end="url(#arr-s8)" /><rect class="label-bg" x="724" y="306" width="80" height="26" rx="7" /><text class="label-txt" x="764" y="324" text-anchor="middle">c, A; ε</text></g>
-                <g id="s8-tr-t9" class="svg-transition"><path class="arc" d="M 786 420 C 712 440, 712 370, 786 390" marker-end="url(#arr-s8)" /><rect class="label-bg" x="632" y="392" width="80" height="26" rx="7" /><text class="label-txt" x="672" y="410" text-anchor="middle">c, A; ε</text></g>
-                <g id="s8-tr-t10" class="svg-transition"><path class="arc" d="M 856 235 L 1034 235" marker-end="url(#arr-s8)" /><rect class="label-bg" x="905" y="200" width="80" height="26" rx="7" /><text class="label-txt" x="945" y="218" text-anchor="middle">ε, Z; Z</text></g>
-                <g id="s8-tr-t11" class="svg-transition"><path class="arc" d="M 850 385 L 1044 260" marker-end="url(#arr-s8)" /><rect class="label-bg" x="942" y="325" width="80" height="26" rx="7" /><text class="label-txt" x="982" y="343" text-anchor="middle">ε, Z; Z</text></g>
+                <path d="M 24 235 L 74 235" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#arr-s6)" />
+                <g id="s6-tr-t1" class="svg-transition"><path class="arc" d="M 146 235 L 274 235" marker-end="url(#arr-s6)" /><rect class="label-bg" x="170" y="200" width="80" height="26" rx="7" /><text class="label-txt" x="210" y="218" text-anchor="middle">ε, ε; Z</text></g>
+                <g id="s6-tr-t2" class="svg-transition"><path class="arc" d="M 296 201 Q 272 145 296 98" marker-end="url(#arr-s6)" /><rect class="label-bg" x="196" y="136" width="80" height="26" rx="7" /><text class="label-txt" x="236" y="154" text-anchor="middle">a, ε; ε</text></g>
+                <g id="s6-tr-t3" class="svg-transition"><path class="arc" d="M 326 98 Q 352 145 326 201" marker-end="url(#arr-s6)" /><rect class="label-bg" x="348" y="136" width="80" height="26" rx="7" /><text class="label-txt" x="388" y="154" text-anchor="middle">b, ε; A</text></g>
+                <g id="s6-tr-t4" class="svg-transition"><path class="arc" d="M 346 235 L 534 235" marker-end="url(#arr-s6)" /><rect class="label-bg" x="400" y="200" width="80" height="26" rx="7" /><text class="label-txt" x="440" y="218" text-anchor="middle">c, ε; C</text></g>
+                <g id="s6-tr-t5" class="svg-transition"><path class="arc" d="M 552 203 C 530 130, 610 130, 588 203" marker-end="url(#arr-s6)" /><rect class="label-bg" x="530" y="108" width="80" height="26" rx="7" /><text class="label-txt" x="570" y="126" text-anchor="middle">c, ε; C</text></g>
+                <g id="s6-tr-t6" class="svg-transition"><path class="arc" d="M 606 235 L 784 235" marker-end="url(#arr-s6)" /><rect class="label-bg" x="655" y="200" width="80" height="26" rx="7" /><text class="label-txt" x="695" y="218" text-anchor="middle">d, C; ε</text></g>
+                <g id="s6-tr-t7" class="svg-transition"><path class="arc" d="M 802 203 C 780 130, 860 130, 838 203" marker-end="url(#arr-s6)" /><rect class="label-bg" x="780" y="108" width="80" height="26" rx="7" /><text class="label-txt" x="820" y="126" text-anchor="middle">d, C; ε</text></g>
+                <g id="s6-tr-t8" class="svg-transition"><path class="arc" d="M 820 271 L 820 368" marker-end="url(#arr-s6)" /><rect class="label-bg" x="724" y="306" width="80" height="26" rx="7" /><text class="label-txt" x="764" y="324" text-anchor="middle">c, A; ε</text></g>
+                <g id="s6-tr-t9" class="svg-transition"><path class="arc" d="M 786 420 C 712 440, 712 370, 786 390" marker-end="url(#arr-s6)" /><rect class="label-bg" x="632" y="392" width="80" height="26" rx="7" /><text class="label-txt" x="672" y="410" text-anchor="middle">c, A; ε</text></g>
+                <g id="s6-tr-t10" class="svg-transition"><path class="arc" d="M 856 235 L 1034 235" marker-end="url(#arr-s6)" /><rect class="label-bg" x="905" y="200" width="80" height="26" rx="7" /><text class="label-txt" x="945" y="218" text-anchor="middle">ε, Z; Z</text></g>
+                <g id="s6-tr-t11" class="svg-transition"><path class="arc" d="M 850 385 L 1044 260" marker-end="url(#arr-s6)" /><rect class="label-bg" x="942" y="325" width="80" height="26" rx="7" /><text class="label-txt" x="982" y="343" text-anchor="middle">ε, Z; Z</text></g>
 
-                <g id="s8-st-q0" class="svg-state" transform="translate(110, 235)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₀</text></g>
-                <g id="s8-st-q1" class="svg-state" transform="translate(310, 235)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₁</text></g>
-                <g id="s8-st-q2" class="svg-state" transform="translate(310, 64)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₂</text></g>
-                <g id="s8-st-q3" class="svg-state" transform="translate(570, 235)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₃</text></g>
-                <g id="s8-st-q4" class="svg-state" transform="translate(820, 235)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₄</text></g>
-                <g id="s8-st-q5" class="svg-state" transform="translate(820, 405)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₅</text></g>
-                <g id="s8-st-q6" class="svg-state final" transform="translate(1070, 235)"><circle class="outer" r="34" /><circle class="inner" r="27" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#065f46">q₆</text></g>
+                <g id="s6-st-q0" class="svg-state" transform="translate(110, 235)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₀</text></g>
+                <g id="s6-st-q1" class="svg-state" transform="translate(310, 235)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₁</text></g>
+                <g id="s6-st-q2" class="svg-state" transform="translate(310, 64)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₂</text></g>
+                <g id="s6-st-q3" class="svg-state" transform="translate(570, 235)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₃</text></g>
+                <g id="s6-st-q4" class="svg-state" transform="translate(820, 235)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₄</text></g>
+                <g id="s6-st-q5" class="svg-state" transform="translate(820, 405)"><circle class="outer" r="34" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#0f172a">q₅</text></g>
+                <g id="s6-st-q6" class="svg-state final" transform="translate(1070, 235)"><circle class="outer" r="34" /><circle class="inner" r="27" /><text y="6" text-anchor="middle" font-weight="800" font-size="18" fill="#065f46">q₆</text></g>
               </svg>
             </div>
           </div>
 
+          <!-- Right 5 Cols: Vertical LIFO Stack Tube + Formal Derivation & Verdict -->
           <div class="lg:col-span-5 grid grid-cols-12 gap-2.5 min-h-0">
             <div class="col-span-4 rounded-2xl bg-white border border-slate-200 p-2.5 shadow-sm flex flex-col justify-between">
               <div class="text-center border-b border-slate-100 pb-1">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Tubo LIFO</span>
-                <p id="sim-stack-alpha" class="font-mono-code text-[11px] font-bold text-blue-700 mt-0.5">α = ε</p>
+                <p id="s6-stack-text" class="font-mono-code text-[11px] font-bold text-blue-700 mt-0.5">α = ε</p>
               </div>
-              <div id="sim-stack-visual" class="flex-1 flex flex-col justify-end gap-1.5 my-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200 min-h-[195px] overflow-y-auto custom-scroll"></div>
-              <p class="text-[10px] text-center font-mono-code text-slate-400">Fundo: Z</p>
+              <div id="s6-stack-visual" class="flex-1 flex flex-col justify-end gap-1.5 my-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200 min-h-[195px] overflow-y-auto custom-scroll"></div>
+              <p class="text-[10px] text-center font-mono-code text-slate-400">Topo à esq. em α</p>
             </div>
 
             <div class="col-span-8 rounded-2xl bg-slate-900 text-white p-3.5 shadow-lg flex flex-col justify-between min-h-0">
               <div class="flex items-center justify-between border-b border-slate-700 pb-1.5">
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Derivação [qᵢ, w, α] ⊢</span>
-                <span id="sim-verdict-badge" class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-blue-500/20 text-blue-300">
+                <span id="s6-verdict-badge" class="px-2.5 py-0.5 rounded text-[11px] font-extrabold uppercase bg-blue-500/20 text-blue-300">
                   Executando
                 </span>
               </div>
 
-              <div id="sim-trace-list" class="flex-1 overflow-y-auto custom-scroll my-2 space-y-1 font-mono-code text-[11px] pr-1 max-h-[175px]"></div>
+              <div id="s6-trace-list" class="flex-1 overflow-y-auto custom-scroll my-2 space-y-1 font-mono-code text-[11px] pr-1 max-h-[175px]"></div>
 
-              <!-- Unified Bilingual Step Narration + Formal Rule -->
-              <div id="sim-diagnosis-box" class="p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] text-slate-200 leading-snug space-y-1">
+              <!-- Unified Step Narration + Formal Verdict Reason -->
+              <div id="s6-step-explanation" class="p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] text-slate-200 leading-snug space-y-1">
                 <!-- Populated by JS -->
               </div>
             </div>
           </div>
         </div>
 
-        <footer class="flex items-center justify-between border-t border-slate-200 pt-2 text-xs text-slate-500">
-          <span>Laboratório interativo para testes ao vivo durante a apresentação da Equipe 8.</span>
-          <span class="font-bold text-slate-700">Slide 8 de 9</span>
+        <footer class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2 text-xs text-slate-500">
+          <span>Resultado formal: <span id="s6-footer-proof" class="font-mono-code font-bold text-emerald-700">[q₀, abccddc, ε] ⊢* [q₆, ε, Z] ⇒ ACEITA (w ∈ L)</span></span>
+          <span class="font-bold text-slate-700">Slide 6 de 7</span>
         </footer>
       </section>
 
       <!-- ===================================================================
-           SLIDE 9: SÍNTESE E CONCLUSÃO DA EQUIPE 8
+           SLIDE 7: SÍNTESE E CONCLUSÃO DA EQUIPE 8
       ==================================================================== -->
-      <section class="slide-panel flex-1 flex-col justify-between p-6 sm:p-9 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white" data-slide="9">
+      <section class="slide-panel flex-1 flex-col justify-between p-6 sm:p-9 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white" data-slide="7">
         <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-4">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Resumo Executivo &amp; Conclusão &bull; Equipe 8</span>
@@ -1046,23 +1061,23 @@
 
           <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700 flex flex-col justify-between">
             <div>
-              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-extrabold text-xs">Item (c)</span>
-              <h3 class="font-extrabold text-base text-white mt-2">Palavra Aceita</h3>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-extrabold text-xs">Item (c) &bull; Slide 6</span>
+              <h3 class="font-extrabold text-base text-white mt-2">Palavras Aceitas</h3>
               <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                <strong>Na prática:</strong> Em <span class="font-mono-code text-white">w = abccddc</span>, todas as fichas <span class="font-mono-code">C</span> e <span class="font-mono-code">A</span> são retiradas, revelando <span class="font-mono-code">Z</span> com a fita vazia em <span class="font-mono-code">q₆</span>.
+                <strong>Na prática:</strong> Nos testes ao vivo (ex: <span class="font-mono-code text-white">cd</span>, <span class="font-mono-code text-white">abcdc</span>, <span class="font-mono-code text-white">abccddc</span>, <span class="font-mono-code text-white">ababcddcc</span>), todas as fichas <span class="font-mono-code">C</span> e <span class="font-mono-code">A</span> são retiradas, revelando <span class="font-mono-code">Z</span> com a fita vazia em <span class="font-mono-code">q₆</span>.
               </p>
             </div>
             <div class="mt-3 pt-2 border-t border-slate-700 font-mono-code text-[11px] text-emerald-300">
-              [q₀, abccddc, ε] ⊢* [q₆, ε, Z]
+              [q₀, w, ε] ⊢* [q₆, ε, Z]
             </div>
           </div>
 
           <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700 flex flex-col justify-between">
             <div>
-              <span class="px-2.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/40 font-extrabold text-xs">Item (d)</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/40 font-extrabold text-xs">Item (d) &bull; Slide 6</span>
               <h3 class="font-extrabold text-base text-white mt-2">Palavras Rejeitadas</h3>
               <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                <strong>Na prática:</strong> Bloqueio imediato quando sobra ficha na pilha (<span class="font-mono-code">ababcdc</span>, <span class="font-mono-code">abccdc</span>) ou letra na fita após <span class="font-mono-code">q₆</span> (<span class="font-mono-code">cdc</span>).
+                <strong>Na prática:</strong> Bloqueio imediato quando sobra ficha na pilha (<span class="font-mono-code">ababcdc</span>, <span class="font-mono-code">abccdc</span>), falta o núcleo (<span class="font-mono-code">ε</span>) ou sobra letra na fita após <span class="font-mono-code">q₆</span> (<span class="font-mono-code">cdc</span>).
               </p>
             </div>
             <div class="mt-3 pt-2 border-t border-slate-700 font-mono-code text-[11px] text-rose-300">
@@ -1079,8 +1094,8 @@
             <button onclick="goToSlide(1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-600 transition-colors">
               ↺ Voltar à Capa
             </button>
-            <button onclick="goToSlide(8)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow-md transition-colors">
-              Abrir Simulador Ao Vivo
+            <button onclick="goToSlide(6)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white shadow-md transition-colors">
+              Voltar aos Testes Ao Vivo (Slide 6)
             </button>
           </div>
         </div>
@@ -1108,20 +1123,18 @@
 
   <script>
     /* =========================================================================
-       1. SLIDE NAVIGATION CONTROLLER (9 SLIDES)
+       1. SLIDE NAVIGATION CONTROLLER (7 SLIDES)
     ========================================================================= */
     let currentSlide = 1;
-    const totalSlides = 9;
+    const totalSlides = 7;
     const slideShortNames = [
       '1. Capa',
       '2. Por que Pilha?',
       '3. Linguagem (a)',
       '4. Construção (b)',
       '5. PDA Formal (b)',
-      '6. Aceita (c)',
-      '7. Rejeitada (d)',
-      '8. Simulador',
-      '9. Síntese'
+      '6. Testes Ao Vivo (c/d)',
+      '7. Síntese'
     ];
 
     function renderNavigationUI() {
@@ -1453,7 +1466,7 @@
     }
 
     /* =========================================================================
-       5. DETERMINISTIC PDA EXECUTION ENGINE (SLIDES 6, 7, 8)
+       5. DETERMINISTIC PDA EXECUTION ENGINE (SLIDE 6)
     ========================================================================= */
     function runPDAMachine(word) {
       const steps = [];
@@ -1696,27 +1709,45 @@
     }
 
     /* =========================================================================
-       6. SLIDE 6 — ACCEPTED WORD CONTROLLER
+       6. SLIDE 6 — UNIFIED LIVE TEST BENCH (ACEITAÇÃO E REJEIÇÃO)
     ========================================================================= */
     let s6Word = 'abccddc';
     let s6Steps = [];
     let s6Index = 0;
     let s6Timer = null;
 
-    function setSlide6Case(w) {
-      s6StopAuto();
-      s6Word = w;
-      document.getElementById('s6-title-word').textContent = `w = ${w}`;
-      document.getElementById('s6-footer-proof').textContent = `[q₀, ${w}, ε] ⊢* [q₆, ε, Z] ⇒ w ∈ L(M)`;
-      document.getElementById('s6-btn-abccddc').className = w === 'abccddc'
-        ? 'px-3 py-1 rounded-lg bg-emerald-700 text-white shadow-sm transition-all font-mono-code'
-        : 'px-3 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition-all font-mono-code';
-      document.getElementById('s6-btn-cd').className = w === 'cd'
-        ? 'px-3 py-1 rounded-lg bg-emerald-700 text-white shadow-sm transition-all font-mono-code'
-        : 'px-3 py-1 rounded-lg text-slate-700 hover:text-slate-900 transition-all font-mono-code';
+    function loadSlide6Preset(w, jumpToEnd = true) {
+      document.getElementById('s6-word-input').value = w;
+      runSlide6Simulator(jumpToEnd);
+    }
 
-      s6Steps = runPDAMachine(w);
-      s6Index = s6Steps.length - 1;
+    function runSlide6Simulator(jumpToEnd = false) {
+      s6StopAuto();
+      const raw = document.getElementById('s6-word-input').value.trim();
+      const errBanner = document.getElementById('s6-error-banner');
+
+      if (/[^abcd]/.test(raw)) {
+        errBanner.classList.remove('hidden');
+        errBanner.textContent = `Erro: "${raw}" possui caracteres fora do alfabeto Σ = {a, b, c, d}.`;
+        return;
+      }
+      errBanner.classList.add('hidden');
+
+      s6Word = raw;
+      document.getElementById('s6-title-word').textContent = `w = ${raw || 'ε'}`;
+      s6Steps = runPDAMachine(raw);
+      s6Index = jumpToEnd ? s6Steps.length - 1 : 0;
+
+      const last = s6Steps[s6Steps.length - 1];
+      const footerEl = document.getElementById('s6-footer-proof');
+      if (last.status === 'accepted') {
+        footerEl.className = 'font-mono-code font-bold text-emerald-700';
+        footerEl.textContent = `[q₀, ${raw || 'ε'}, ε] ⊢* [q₆, ε, Z] ⇒ ACEITA (w ∈ L)`;
+      } else {
+        footerEl.className = 'font-mono-code font-bold text-rose-700';
+        footerEl.textContent = `[q₀, ${raw || 'ε'}, ε] ⊢* [${last.state}, ${last.remWord}, ${last.alpha}] ⇒ REJEITADA (w ∉ L)`;
+      }
+
       renderSlide6();
     }
 
@@ -1728,14 +1759,16 @@
       document.getElementById('s6-tape').innerHTML = buildTapeHTML(s6Word, cur.pos, cur.status === 'accepted');
       document.getElementById('s6-stack-text').textContent = `α = ${cur.alpha}`;
       document.getElementById('s6-stack-visual').innerHTML = buildStackHTML(cur.stack);
-      document.getElementById('s6-step-explanation').innerHTML = `
-        <div class="font-mono-code text-[11px] font-bold text-amber-300">${cur.ruleText}</div>
-        <div class="text-slate-200">${cur.plainDesc}</div>
-      `;
 
-      document.querySelectorAll('#s6-svg .svg-state').forEach(el => el.classList.remove('active-node', 'accepted-node'));
+      document.querySelectorAll('#s6-svg .svg-state').forEach(el => {
+        el.classList.remove('active-node', 'accepted-node', 'rejected-node');
+      });
       const stEl = document.getElementById(`s6-st-${cur.state}`);
-      if (stEl) stEl.classList.add(cur.status === 'accepted' ? 'accepted-node' : 'active-node');
+      if (stEl) {
+        if (cur.status === 'accepted') stEl.classList.add('accepted-node');
+        else if (cur.status === 'rejected') stEl.classList.add('rejected-node');
+        else stEl.classList.add('active-node');
+      }
 
       document.querySelectorAll('#s6-svg .svg-transition').forEach(el => {
         el.classList.remove('active-edge');
@@ -1751,23 +1784,58 @@
         }
       }
 
-      document.getElementById('s6-trace-list').innerHTML = s6Steps.map((st, idx) => {
+      const traceEl = document.getElementById('s6-trace-list');
+      traceEl.innerHTML = s6Steps.map((st, idx) => {
         const prefix = idx === 0 ? '&nbsp;&nbsp;' : '⊢ ';
         const isCur = idx === s6Index;
-        const badge = st.status === 'accepted' ? ' <span class="text-emerald-400 font-extrabold">(ACEITA)</span>' : '';
-        return `<div onclick="s6JumpTo(${idx})" class="${isCur
-          ? 'bg-emerald-500/25 text-emerald-200 font-bold px-2.5 py-1 rounded-lg border border-emerald-400/50 cursor-pointer'
-          : 'text-slate-300 hover:bg-slate-800 px-2.5 py-0.5 rounded-lg cursor-pointer'}">${prefix}[${st.state}, ${st.remWord}, ${st.alpha}]${badge}</div>`;
+        let badge = '';
+        if (st.status === 'accepted') badge = ' <span class="text-emerald-400 font-extrabold">(ACEITA)</span>';
+        else if (st.status === 'rejected') badge = ' <span class="text-rose-400 font-extrabold">(REJEITA)</span>';
+
+        let rowCls = 'text-slate-300 hover:bg-slate-800 px-2 py-0.5 rounded cursor-pointer';
+        if (isCur) {
+          if (st.status === 'accepted') rowCls = 'bg-emerald-500/25 text-emerald-200 font-bold px-2 py-0.5 rounded border border-emerald-400/50 cursor-pointer';
+          else if (st.status === 'rejected') rowCls = 'bg-rose-500/25 text-rose-200 font-bold px-2 py-0.5 rounded border border-rose-400/50 cursor-pointer';
+          else rowCls = 'bg-blue-500/25 text-blue-200 font-bold px-2 py-0.5 rounded border border-blue-400/50 cursor-pointer';
+        }
+        return `<div onclick="s6JumpTo(${idx})" class="${rowCls}">${prefix}[${st.state}, ${st.remWord}, ${st.alpha}]${badge}</div>`;
       }).join('');
+
+      const activeRow = traceEl.children[s6Index];
+      if (activeRow) activeRow.scrollIntoView({ block: 'nearest' });
+
+      const badge = document.getElementById('s6-verdict-badge');
+      const expBox = document.getElementById('s6-step-explanation');
+      if (cur.status === 'accepted') {
+        badge.className = 'px-2.5 py-0.5 rounded text-[11px] font-extrabold uppercase bg-emerald-500 text-slate-950 shadow-sm';
+        badge.textContent = '✔ ACEITA (w ∈ L)';
+        expBox.className = 'p-2.5 rounded-xl bg-emerald-950 border border-emerald-500/70 text-[11px] text-emerald-100 leading-snug space-y-1';
+      } else if (cur.status === 'rejected') {
+        badge.className = 'px-2.5 py-0.5 rounded text-[11px] font-extrabold uppercase bg-rose-600 text-white shadow-sm';
+        badge.textContent = '✖ REJEITADA (w ∉ L)';
+        expBox.className = 'p-2.5 rounded-xl bg-rose-950 border border-rose-500/70 text-[11px] text-rose-100 leading-snug space-y-1';
+      } else {
+        badge.className = 'px-2.5 py-0.5 rounded text-[11px] font-extrabold uppercase bg-blue-500/20 text-blue-300';
+        badge.textContent = 'Executando';
+        expBox.className = 'p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] text-slate-200 leading-snug space-y-1';
+      }
+
+      expBox.innerHTML = `
+        <div class="font-mono-code font-bold text-amber-300">${cur.ruleText}</div>
+        <div>${cur.plainDesc}</div>
+        <div class="font-mono-code text-[10px] text-slate-300 pt-1 border-t border-white/10">${cur.techDesc}</div>
+      `;
     }
 
     function s6JumpTo(idx) { s6StopAuto(); s6Index = idx; renderSlide6(); }
     function s6Reset() { s6StopAuto(); s6Index = 0; renderSlide6(); }
     function s6Prev() { s6StopAuto(); if (s6Index > 0) { s6Index--; renderSlide6(); } }
     function s6Next() { if (s6Index < s6Steps.length - 1) { s6Index++; renderSlide6(); } else s6StopAuto(); }
+    function s6JumpEnd() { s6StopAuto(); s6Index = s6Steps.length - 1; renderSlide6(); }
     function s6StopAuto() {
       if (s6Timer) { clearInterval(s6Timer); s6Timer = null; }
-      document.getElementById('s6-auto-btn').textContent = '▶ Auto';
+      const btn = document.getElementById('s6-auto-btn');
+      if (btn) btn.textContent = '▶ Auto';
     }
     function s6ToggleAuto() {
       if (s6Timer) { s6StopAuto(); return; }
@@ -1776,201 +1844,6 @@
       s6Timer = setInterval(() => {
         if (s6Index < s6Steps.length - 1) { s6Index++; renderSlide6(); }
         else s6StopAuto();
-      }, 900);
-    }
-
-    /* =========================================================================
-       7. SLIDE 7 — REJECTED WORDS CONTROLLER (UNIFIED DIAGNOSIS)
-    ========================================================================= */
-    const s7Cases = {
-      ababcdc: {
-        title: 'Cenário 1: Desbalanceamento Externo (n_ini = 2 ≠ n_fim = 1)',
-        plainDesc: '<strong>Na prática:</strong> Entraram <strong>2 pares "ab"</strong> no início (guardando 2 fichas verdes A), mas veio apenas <strong>1 "c"</strong> no final (retirando só 1 ficha A). Quando a fita acabou, <strong>sobrou 1 ficha verde A</strong> presa dentro do tubo!',
-        techDesc: '<strong>Formalmente:</strong> A fita esgota-se em q₅ ∉ F com pilha α = AZ (topo A ≠ Z). Sem transição definida para entrada vazia em q₅, a computação bloqueia.'
-      },
-      abccdc: {
-        title: 'Cenário 2: Desbalanceamento Interno (m_c = 2 ≠ m_d = 1)',
-        plainDesc: '<strong>Na prática:</strong> No núcleo interno entraram <strong>2 letras "c"</strong> (2 fichas azuis C), mas veio apenas <strong>1 letra "d"</strong> (tirou só 1 ficha C). Ao ler o "c" final, <strong>ainda havia uma ficha azul C</strong> bloqueando o topo do tubo!',
-        techDesc: '<strong>Formalmente:</strong> Em q₄, ao ler o símbolo "c", o topo da pilha ainda é C (α = CAZ), resultando em δ(q₄, c, C) = ∅.'
-      },
-      cdc: {
-        title: 'Cenário 3: Excesso no Fim — Atinge q₆ ∈ F, mas w ≠ ε',
-        plainDesc: '<strong>Na prática:</strong> Como não houve "ab" no início, o núcleo "cd" esvaziou o tubo e levou o robô até o estado final <strong>q₆</strong>. Contudo, <strong>ainda restava uma letra "c"</strong> na fita! Aprovação exige estar em q₆ <strong>e</strong> ter consumido toda a fita.',
-        techDesc: '<strong>Formalmente:</strong> A transição ε, Z; Z alcança [q₆, c, Z]. Como w = c ≠ ε e δ(q₆, c, Z) = ∅, a cadeia é rejeitada.'
-      }
-    };
-
-    let s7Word = 'ababcdc';
-    let s7Steps = [];
-    let s7Index = 0;
-
-    function setSlide7Case(w) {
-      s7Word = w;
-      ['ababcdc', 'abccdc', 'cdc'].forEach(k => {
-        const btn = document.getElementById(`s7-btn-${k}`);
-        btn.className = k === w
-          ? 'px-2.5 py-1 rounded-lg bg-rose-700 text-white shadow-sm font-mono-code'
-          : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-slate-200 font-mono-code';
-      });
-      s7Steps = runPDAMachine(w);
-      s7Index = s7Steps.length - 1;
-      renderSlide7();
-    }
-
-    function renderSlide7() {
-      const cur = s7Steps[s7Index];
-      const info = s7Cases[s7Word];
-      if (!cur) return;
-
-      document.getElementById('s7-step-counter').textContent = `Passo ${s7Index} / ${s7Steps.length - 1}`;
-      document.getElementById('s7-tape').innerHTML = buildTapeHTML(s7Word, cur.pos, false);
-      document.getElementById('s7-stack-text').textContent = `α = ${cur.alpha}`;
-      document.getElementById('s7-stack-visual').innerHTML = buildStackHTML(cur.stack);
-      document.getElementById('s7-step-desc').innerHTML = `
-        <div class="font-mono-code text-[11px] font-bold text-rose-300 mb-0.5">${cur.ruleText}</div>
-        <div>${cur.plainDesc}</div>
-      `;
-
-      const last = s7Steps[s7Steps.length - 1];
-      document.getElementById('s7-diagnosis-card').innerHTML = `
-        <div class="space-y-2">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">Análise Unificada da Falha &bull; w = ${s7Word}</span>
-          <h3 class="text-sm sm:text-base font-extrabold text-white">${info.title}</h3>
-          <p class="text-xs text-rose-100 leading-relaxed bg-rose-900/50 p-2.5 rounded-xl border border-rose-800/80">${info.plainDesc}</p>
-          <p class="text-xs text-rose-200 leading-relaxed font-mono-code">${info.techDesc}</p>
-        </div>
-        <div class="mt-2.5 p-2 rounded-xl bg-slate-950/70 border border-rose-700 font-mono-code text-xs text-rose-200">
-          Configuração de Parada: [${last.state}, ${last.remWord}, ${last.alpha}] ⇒ REJEITADA
-        </div>
-      `;
-
-      document.getElementById('s7-trace-list').innerHTML = s7Steps.map((st, idx) => {
-        const prefix = idx === 0 ? '&nbsp;&nbsp;' : '⊢ ';
-        const isCur = idx === s7Index;
-        const badge = st.status === 'rejected' ? ' <span class="text-rose-400 font-extrabold">(REJEITA)</span>' : '';
-        return `<div onclick="s7JumpTo(${idx})" class="${isCur
-          ? 'bg-rose-500/25 text-rose-200 font-bold px-2.5 py-1 rounded-lg border border-rose-400/50 cursor-pointer'
-          : 'text-slate-300 hover:bg-slate-800 px-2.5 py-0.5 rounded-lg cursor-pointer'}">${prefix}[${st.state}, ${st.remWord}, ${st.alpha}]${badge}</div>`;
-      }).join('');
-    }
-
-    function s7JumpTo(idx) { s7Index = idx; renderSlide7(); }
-    function s7Reset() { s7Index = 0; renderSlide7(); }
-    function s7Prev() { if (s7Index > 0) { s7Index--; renderSlide7(); } }
-    function s7Next() { if (s7Index < s7Steps.length - 1) { s7Index++; renderSlide7(); } }
-
-    /* =========================================================================
-       8. SLIDE 8 — LIVE INTERACTIVE SIMULATOR
-    ========================================================================= */
-    let simSteps = [];
-    let simIndex = 0;
-    let simTimer = null;
-
-    function loadSimPreset(w) {
-      document.getElementById('sim-word-input').value = w;
-      runLiveSimulator();
-    }
-
-    function runLiveSimulator() {
-      simStopAuto();
-      const raw = document.getElementById('sim-word-input').value.trim();
-      const errBanner = document.getElementById('sim-error-banner');
-
-      if (/[^abcd]/.test(raw)) {
-        errBanner.classList.remove('hidden');
-        errBanner.textContent = `Erro: "${raw}" possui caracteres fora do alfabeto Σ = {a, b, c, d}.`;
-        return;
-      }
-      errBanner.classList.add('hidden');
-
-      simSteps = runPDAMachine(raw);
-      simIndex = 0;
-      renderLiveSimulator();
-    }
-
-    function renderLiveSimulator() {
-      const word = document.getElementById('sim-word-input').value.trim();
-      const cur = simSteps[simIndex];
-      if (!cur) return;
-
-      document.getElementById('sim-step-badge').textContent = `Passo ${simIndex} / ${simSteps.length - 1}`;
-      document.getElementById('sim-tape').innerHTML = buildTapeHTML(word, cur.pos, cur.status === 'accepted');
-      document.getElementById('sim-stack-alpha').textContent = `α = ${cur.alpha}`;
-      document.getElementById('sim-stack-visual').innerHTML = buildStackHTML(cur.stack);
-
-      document.querySelectorAll('#sim-svg-s8 .svg-state').forEach(el => {
-        el.classList.remove('active-node', 'accepted-node', 'rejected-node');
-      });
-      const stEl = document.getElementById(`s8-st-${cur.state}`);
-      if (stEl) {
-        if (cur.status === 'accepted') stEl.classList.add('accepted-node');
-        else if (cur.status === 'rejected') stEl.classList.add('rejected-node');
-        else stEl.classList.add('active-node');
-      }
-
-      document.querySelectorAll('#sim-svg-s8 .svg-transition').forEach(el => {
-        el.classList.remove('active-edge');
-        const p = el.querySelector('path.arc');
-        if (p) p.setAttribute('marker-end', 'url(#arr-s8)');
-      });
-      if (cur.trId) {
-        const trEl = document.getElementById(`s8-tr-${cur.trId}`);
-        if (trEl) {
-          trEl.classList.add('active-edge');
-          const p = trEl.querySelector('path.arc');
-          if (p) p.setAttribute('marker-end', 'url(#arr-s8-blue)');
-        }
-      }
-
-      const traceEl = document.getElementById('sim-trace-list');
-      traceEl.innerHTML = simSteps.slice(0, simIndex + 1).map((st, idx) => {
-        const prefix = idx === 0 ? '&nbsp;&nbsp;' : '⊢ ';
-        const isCur = idx === simIndex;
-        let cls = 'text-slate-300 px-2 py-0.5';
-        if (isCur) {
-          if (st.status === 'accepted') cls = 'bg-emerald-500/25 text-emerald-200 font-bold px-2 py-0.5 rounded border border-emerald-400/50';
-          else if (st.status === 'rejected') cls = 'bg-rose-500/25 text-rose-200 font-bold px-2 py-0.5 rounded border border-rose-400/50';
-          else cls = 'bg-blue-500/25 text-blue-200 font-bold px-2 py-0.5 rounded border border-blue-400/50';
-        }
-        return `<div class="${cls}">${prefix}[${st.state}, ${st.remWord}, ${st.alpha}]</div>`;
-      }).join('');
-      traceEl.scrollTop = traceEl.scrollHeight;
-
-      const badge = document.getElementById('sim-verdict-badge');
-      const diagBox = document.getElementById('sim-diagnosis-box');
-      if (cur.status === 'accepted') {
-        badge.className = 'px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-emerald-500 text-slate-950';
-        badge.textContent = '✔ ACEITA';
-        diagBox.className = 'p-2.5 rounded-xl bg-emerald-950 border border-emerald-500/60 text-[11px] text-emerald-200 leading-snug space-y-1';
-      } else if (cur.status === 'rejected') {
-        badge.className = 'px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-rose-600 text-white';
-        badge.textContent = '✖ REJEITADA';
-        diagBox.className = 'p-2.5 rounded-xl bg-rose-950 border border-rose-500/60 text-[11px] text-rose-200 leading-snug space-y-1';
-      } else {
-        badge.className = 'px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-blue-500/20 text-blue-300';
-        badge.textContent = 'Executando';
-        diagBox.className = 'p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] text-slate-200 leading-snug space-y-1';
-      }
-      diagBox.innerHTML = `
-        <div class="font-mono-code font-bold text-amber-300">${cur.ruleText}</div>
-        <div>${cur.plainDesc}</div>
-      `;
-    }
-
-    function simStopAuto() {
-      if (simTimer) { clearInterval(simTimer); simTimer = null; }
-      document.getElementById('sim-auto-btn').textContent = '▶ Auto';
-    }
-    function simReset() { simStopAuto(); simIndex = 0; renderLiveSimulator(); }
-    function simPrev() { simStopAuto(); if (simIndex > 0) { simIndex--; renderLiveSimulator(); } }
-    function simNext() { if (simIndex < simSteps.length - 1) { simIndex++; renderLiveSimulator(); } else simStopAuto(); }
-    function simToggleAuto() {
-      if (simTimer) { simStopAuto(); return; }
-      if (simIndex >= simSteps.length - 1) { simIndex = 0; renderLiveSimulator(); }
-      document.getElementById('sim-auto-btn').textContent = '⏸ Pausar';
-      simTimer = setInterval(() => {
-        if (simIndex < simSteps.length - 1) { simIndex++; renderLiveSimulator(); }
-        else simStopAuto();
       }, 850);
     }
 
@@ -1982,9 +1855,7 @@
       validateWord('abccddc');
       setBuildStep(1);
       filterDeltaTable('all');
-      setSlide6Case('abccddc');
-      setSlide7Case('ababcdc');
-      runLiveSimulator();
+      loadSlide6Preset('abccddc', true);
     });
   </script>
 </body>
